@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" />
+    <PackageReference Include="MimeKit.Core" />
   </ItemGroup>
 
   <ItemGroup>
@@ -15,6 +16,7 @@
     <ProjectReference Include="..\UsenetDesk.Security\UsenetDesk.Security.csproj" />
     <ProjectReference Include="..\UsenetDesk.Data\UsenetDesk.Data.csproj" />
     <ProjectReference Include="..\UsenetDesk.Data.Sqlite\UsenetDesk.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Nntp\UsenetDesk.Nntp.csproj" />
   </ItemGroup>
 
 </Project>

@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\UsenetDesk.Daemon\UsenetDesk.Daemon.csproj" />
     <ProjectReference Include="..\..\src\UsenetDesk.Client\UsenetDesk.Client.csproj" />
+    <ProjectReference Include="..\UsenetDesk.TestSupport\UsenetDesk.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>

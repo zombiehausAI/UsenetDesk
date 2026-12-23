@@ -1,4 +1,3 @@
-using System.Net.Http.Json;
 using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Paths;
 
@@ -7,32 +6,40 @@ namespace UsenetDesk.Client {
     public sealed class DaemonClient : IDisposable {
         private static readonly Uri BaseAddress = new("http://usenetdesk.local");
 
-        private readonly HttpClient _http;
+        private readonly HttpClient _client;
+        private readonly ApiHttp _http;
 
         public DaemonClient(UserFolder folder) {
             SocketPath = folder.SocketFile;
-            _http = new HttpClient(UnixSocketHandler.Create(SocketPath)) {
+            _client = new HttpClient(UnixSocketHandler.Create(SocketPath)) {
                 BaseAddress = BaseAddress,
-                Timeout = TimeSpan.FromSeconds(30),
+                Timeout = TimeSpan.FromMinutes(5),
             };
+            _http = new ApiHttp(_client);
+            Servers = new ServersApi(_http);
+            Groups = new GroupsApi(_http);
+            Reader = new ReaderApi(_http);
         }
 
         public string SocketPath { get; }
 
-        public async Task<DaemonStatus> GetStatusAsync(CancellationToken cancellationToken) {
-            var status = await SendAsync(() => _http.GetFromJsonAsync<DaemonStatus>(ApiRoutes.Status, cancellationToken), cancellationToken);
-            return status ?? throw EmptyAnswer();
+        public ServersApi Servers { get; }
+
+        public GroupsApi Groups { get; }
+
+        public ReaderApi Reader { get; }
+
+        public Task<DaemonStatus> GetStatusAsync(CancellationToken cancellationToken) {
+            return _http.GetAsync<DaemonStatus>(ApiRoutes.Status, cancellationToken);
         }
 
         /// <summary>Returns the new status, or null when the passphrase was wrong.</summary>
         public async Task<DaemonStatus?> UnlockSecretsAsync(string passphrase, CancellationToken cancellationToken) {
-            var response = await SendAsync(() => _http.PostAsJsonAsync(ApiRoutes.UnlockSecrets, new UnlockRequest(passphrase), cancellationToken), cancellationToken);
-            if (response.StatusCode == System.Net.HttpStatusCode.Forbidden) {
+            try {
+                return await _http.PostAsync<UnlockRequest, DaemonStatus>(ApiRoutes.UnlockSecrets, new UnlockRequest(passphrase), cancellationToken);
+            } catch (DaemonApiException ex) when (ex.Status == System.Net.HttpStatusCode.Forbidden) {
                 return null;
             }
-
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<DaemonStatus>(cancellationToken);
         }
 
         /// <summary>True if the daemon answers.</summary>
@@ -50,25 +57,7 @@ namespace UsenetDesk.Client {
         }
 
         public void Dispose() {
-            _http.Dispose();
-        }
-
-        private static async Task<T> SendAsync<T>(Func<Task<T>> call, CancellationToken cancellationToken) {
-            try {
-                return await call();
-            } catch (HttpRequestException ex) {
-                throw Unavailable(ex);
-            } catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested) {
-                throw new DaemonUnavailableException("The background service did not answer in time. Restart UsenetDesk.", ex);
-            }
-        }
-
-        private static DaemonUnavailableException EmptyAnswer() {
-            return new DaemonUnavailableException("The background service sent an empty answer. Restart UsenetDesk.");
-        }
-
-        private static DaemonUnavailableException Unavailable(Exception inner) {
-            return new DaemonUnavailableException("UsenetDesk's background service is not running. Start it with 'usenetdeskd', or reopen the app.", inner);
+            _client.Dispose();
         }
     }
 }
