@@ -24,6 +24,8 @@ The single entry point for every build and maintenance action. It is modeled on 
 | `doctor` | Check system dependencies (see [dependencies.md](dependencies.md)) |
 | `version` | Print the current version |
 
+> **Status:** `publish`, `package`, `install`, `update`, `uninstall` and `status` are built in step 10 of the build order; until then the script says so. The release workflow (`release.yml`) arrives with them. Everything else works today.
+
 ## Install locations
 
 | What | Where |

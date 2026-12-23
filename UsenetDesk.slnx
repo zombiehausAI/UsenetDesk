@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UsenetDesk.Core/UsenetDesk.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UsenetDesk.Architecture.Tests/UsenetDesk.Architecture.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.Core.Tests/UsenetDesk.Core.Tests.csproj" />
+  </Folder>
+</Solution>

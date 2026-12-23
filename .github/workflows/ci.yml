@@ -1,0 +1,25 @@
+name: CI
+
+# Only main builds on GitHub. Pull requests into main are checked here; day-to-day work on dev is checked locally
+# with ./usenetdesk.sh check.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build, test and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Check
+        run: ./usenetdesk.sh check
