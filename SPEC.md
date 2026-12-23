@@ -88,6 +88,9 @@ All configuration exports to and imports from JSON.
 - Exported files are created with mode 0600.
 - Scheduled automatic backups to a user-chosen folder (default `~/.usenetdesk/backups/`), keeping the last few.
 - Every new setting must be added to export and import, with a round-trip test.
+- **Import from other programs** (a separate importer per program, each developed against fixture files, validated and previewed like any import, never applied half-way):
+  - **NZBGet:** servers from `nzbget.conf` (`ServerN.Name/Host/Port/Username/Password/Encryption/Connections/Level/Optional/Active`). Level maps to priority, Optional to fill-only. Passwords are re-encrypted into the secret store.
+  - **SleazyNews:** servers and indexers. The file format must be confirmed from a real (secret-free) export before the importer is written; nothing is guessed.
 
 ## Projects
 

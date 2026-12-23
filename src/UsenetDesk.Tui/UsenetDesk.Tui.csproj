@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>UsenetDesk.Tui</RootNamespace>
+    <AssemblyName>usenetdesk-tui</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsenetDesk.Core\UsenetDesk.Core.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Client\UsenetDesk.Client.csproj" />
+  </ItemGroup>
+
+</Project>
