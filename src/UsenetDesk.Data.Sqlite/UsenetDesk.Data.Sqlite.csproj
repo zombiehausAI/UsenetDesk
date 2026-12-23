@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>UsenetDesk.Data.Sqlite</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsenetDesk.Core\UsenetDesk.Core.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Data\UsenetDesk.Data.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,11 +1,14 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/UsenetDesk.Core/UsenetDesk.Core.csproj" />
+    <Project Path="src/UsenetDesk.Data/UsenetDesk.Data.csproj" />
+    <Project Path="src/UsenetDesk.Data.Sqlite/UsenetDesk.Data.Sqlite.csproj" />
     <Project Path="src/UsenetDesk.Security/UsenetDesk.Security.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/UsenetDesk.Architecture.Tests/UsenetDesk.Architecture.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Core.Tests/UsenetDesk.Core.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.Data.Tests/UsenetDesk.Data.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Security.Tests/UsenetDesk.Security.Tests.csproj" />
   </Folder>
 </Solution>
