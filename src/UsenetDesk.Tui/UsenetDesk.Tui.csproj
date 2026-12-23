@@ -4,6 +4,8 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>UsenetDesk.Tui</RootNamespace>
     <AssemblyName>usenetdesk-tui</AssemblyName>
+    <!-- Needed only for the libc calls that switch the terminal to raw mode. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>

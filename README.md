@@ -74,7 +74,7 @@ All settings, the database, secrets and caches live in `~/.usenetdesk/`. Setting
 - [x] Core, secrets, SQLite
 - [x] Daemon and local API
 - [x] NNTP and header retention
-- [ ] Terminal UI
+- [x] Terminal UI (read, search, post; see [docs/terminal-ui.md](docs/terminal-ui.md))
 - [ ] Indexers and search
 - [ ] Download pipeline
 - [ ] Window: Discussions, posting, search, queue

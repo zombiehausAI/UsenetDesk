@@ -20,3 +20,14 @@ Run per screen, inside the real Photino window (not a desktop browser):
 - [ ] Text size setting scales the layout without clipping
 - [ ] Large lists scroll smoothly (virtualized)
 - [ ] No console errors
+
+## Manual terminal checklist
+
+The terminal UI is tested with scripted keys against a virtual screen. A real terminal still needs a look, in at least one of Konsole, GNOME Terminal and a plain Linux console:
+
+- [ ] Colours match the theme in truecolor; `NO_COLOR=1` gives readable plain text
+- [ ] Resizing the window redraws cleanly
+- [ ] Your editor opens for a new post or reply and the screen returns intact afterwards
+- [ ] The first key typed in the editor is not lost
+- [ ] Ctrl+C leaves the terminal in a normal state (cursor visible, no alternate screen)
+- [ ] Wide characters (CJK, emoji) in subjects do not shift columns

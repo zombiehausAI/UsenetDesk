@@ -115,7 +115,11 @@ namespace UsenetDesk.Tui.App {
         private async Task ShowPendingAsync() {
             while (_justShown is { } view && !_quit) {
                 _justShown = null;
-                await RunAsync("Loading…", _ => view.ShownAsync(this));
+                var (status, isError) = (_status, _statusIsError);
+                if (await RunAsync("Loading…", _ => view.ShownAsync(this))) {
+                    // A message the previous view left (such as "Draft kept") must survive the reload.
+                    (_status, _statusIsError) = (status, isError);
+                }
             }
         }
 
