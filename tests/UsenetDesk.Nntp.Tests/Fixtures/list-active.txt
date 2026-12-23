@@ -1,0 +1,5 @@
+alt.test.one 150 100 y
+alt.test.two 20 1 n
+alt.moderated 9 9 m
+garbage line
+alt.odd 5 1 =alt.test.one

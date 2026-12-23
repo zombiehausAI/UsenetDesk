@@ -5,6 +5,7 @@
     <Project Path="src/UsenetDesk.Daemon/UsenetDesk.Daemon.csproj" />
     <Project Path="src/UsenetDesk.Data/UsenetDesk.Data.csproj" />
     <Project Path="src/UsenetDesk.Data.Sqlite/UsenetDesk.Data.Sqlite.csproj" />
+    <Project Path="src/UsenetDesk.Nntp/UsenetDesk.Nntp.csproj" />
     <Project Path="src/UsenetDesk.Security/UsenetDesk.Security.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -12,6 +13,8 @@
     <Project Path="tests/UsenetDesk.Core.Tests/UsenetDesk.Core.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Daemon.Tests/UsenetDesk.Daemon.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Data.Tests/UsenetDesk.Data.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.Nntp.Tests/UsenetDesk.Nntp.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Security.Tests/UsenetDesk.Security.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.TestSupport/UsenetDesk.TestSupport.csproj" />
   </Folder>
 </Solution>

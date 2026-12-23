@@ -1,0 +1,6 @@
+1	Hello world	alice@example.com (Alice)	Tue, 22 Dec 2026 10:00:00 +0000	<one@example.com>		1200	20
+2	=?UTF-8?B?w4RwZmVs?= und =?utf-8?Q?B=C3=A4ume?=	Bob <bob@example.com>	22 Dec 2026 11:30:00 GMT (UTC)	<two@example.com>	<one@example.com>	800	12
+3	Re: Hello world	carol@example.com	Wed, 23 Dec 2026 08:15:00 -0500	<three@example.com>	<one@example.com> <two@example.com>	500	9	Xref: news.example.com test.group:3
+4	broken line without enough fields
+5	bad id	x@y	Tue, 22 Dec 2026 10:00:00 +0000	not-a-message-id		1	1
+6	bad date	x@y	yesterday-ish	<six@example.com>		1	1
