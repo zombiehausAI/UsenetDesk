@@ -7,6 +7,7 @@ using UsenetDesk.Core.Search;
 using UsenetDesk.Core.Settings;
 using UsenetDesk.Daemon.Api;
 using UsenetDesk.Daemon.Groups;
+using UsenetDesk.Daemon.Posting;
 using UsenetDesk.Daemon.Reading;
 using UsenetDesk.Daemon.Servers;
 using UsenetDesk.Daemon.Hubs;
@@ -44,6 +45,11 @@ namespace UsenetDesk.Daemon.Hosting {
             builder.Services.AddSingleton<SyncService>();
             builder.Services.AddSingleton<ThreadService>();
             builder.Services.AddSingleton<ArticleContentService>();
+            builder.Services.AddSingleton<IdentityService>();
+            builder.Services.AddSingleton<DraftService>();
+            builder.Services.AddSingleton<ComposeService>();
+            builder.Services.AddSingleton<PostingServerChooser>();
+            builder.Services.AddSingleton<PostingService>();
             builder.Services.AddHostedService(provider => new SocketPermissionService(folder.SocketFile, provider.GetRequiredService<IHostApplicationLifetime>()));
             builder.Services.AddSignalR();
 
@@ -53,6 +59,7 @@ namespace UsenetDesk.Daemon.Hosting {
             ServerEndpoints.Map(app);
             GroupEndpoints.Map(app);
             ReaderEndpoints.Map(app);
+            PostingEndpoints.Map(app);
             app.MapHub<EventsHub>(ApiRoutes.EventsHub);
             return app;
         }

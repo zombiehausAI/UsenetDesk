@@ -93,7 +93,7 @@ namespace UsenetDesk.TestSupport {
                             await HandleArticleAsync(writer, verb, argument);
                             break;
                         case "LIST":
-                            await WriteBlockAsync(writer, "215 list follows", [$"{Options.GroupName} {HighNumber()} {LowNumber()} {Options.GroupStatus}"]);
+                            await HandleListAsync(writer, argument);
                             break;
                         case "POST":
                             await HandlePostAsync(writer, reader);
@@ -173,6 +173,13 @@ namespace UsenetDesk.TestSupport {
             }
         }
 
+        private async Task HandleListAsync(StreamWriter writer, string argument) {
+            var pattern = argument.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1).FirstOrDefault() ?? "*";
+            var regex = "^" + System.Text.RegularExpressions.Regex.Escape(pattern).Replace("\\*", ".*", StringComparison.Ordinal).Replace("\\?", ".", StringComparison.Ordinal) + "$";
+            var lines = System.Text.RegularExpressions.Regex.IsMatch(Options.GroupName, regex) ? new[] { $"{Options.GroupName} {HighNumber()} {LowNumber()} {Options.GroupStatus}" } : [];
+            await WriteBlockAsync(writer, "215 list follows", lines);
+        }
+
         private async Task HandlePostAsync(StreamWriter writer, StreamReader reader) {
             if (Options.RefusePostWith is int refused) {
                 await writer.WriteLineAsync($"{refused} posting not permitted");
@@ -191,7 +198,15 @@ namespace UsenetDesk.TestSupport {
             }
 
             PostedArticles.Enqueue(text.ToString());
+            Remember(text.ToString());
             await writer.WriteLineAsync("240 article received");
+        }
+
+        private void Remember(string article) {
+            var id = article.Split("\r\n").FirstOrDefault(line => line.StartsWith("Message-ID:", StringComparison.OrdinalIgnoreCase))?[11..].Trim();
+            if (id is not null && Options.Articles.All(existing => existing.MessageId != id)) {
+                Options.Articles.Add(new FakeArticle(HighNumber() + 1, id, "posted", "me", "Tue, 22 Dec 2026 10:00:00 +0000", string.Empty, "posted"));
+            }
         }
 
         private static async Task WriteBlockAsync(StreamWriter writer, string status, IEnumerable<string> lines) {

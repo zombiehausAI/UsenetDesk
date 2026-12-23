@@ -11,6 +11,10 @@ namespace UsenetDesk.Core.Api {
         public const string Subscribe = "/api/groups/subscribe";
         public const string Search = "/api/search";
         public const string MarkRead = "/api/articles/read";
+        public const string Identities = "/api/identities";
+        public const string Drafts = "/api/drafts";
+        public const string ComposeReply = "/api/compose/reply";
+        public const string ComposeNew = "/api/compose/new";
 
         public static string Server(Guid id) {
             return $"{Servers}/{id}";
@@ -34,6 +38,22 @@ namespace UsenetDesk.Core.Api {
 
         public static string Threads(Guid groupId, int limit) {
             return $"{Groups}/{groupId}/threads?limit={limit}";
+        }
+
+        public static string Identity(Guid id) {
+            return $"{Identities}/{id}";
+        }
+
+        public static string Draft(Guid id) {
+            return $"{Drafts}/{id}";
+        }
+
+        public static string PreviewDraft(Guid id, Guid? serverId) {
+            return $"{Drafts}/{id}/preview" + (serverId is null ? string.Empty : $"?serverId={serverId}");
+        }
+
+        public static string SendDraft(Guid id) {
+            return $"{Drafts}/{id}/send";
         }
 
         public static string Article(Guid id) {

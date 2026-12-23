@@ -19,6 +19,7 @@ namespace UsenetDesk.Client {
             Servers = new ServersApi(_http);
             Groups = new GroupsApi(_http);
             Reader = new ReaderApi(_http);
+            Posting = new PostingApi(_http);
         }
 
         public string SocketPath { get; }
@@ -28,6 +29,8 @@ namespace UsenetDesk.Client {
         public GroupsApi Groups { get; }
 
         public ReaderApi Reader { get; }
+
+        public PostingApi Posting { get; }
 
         public Task<DaemonStatus> GetStatusAsync(CancellationToken cancellationToken) {
             return _http.GetAsync<DaemonStatus>(ApiRoutes.Status, cancellationToken);

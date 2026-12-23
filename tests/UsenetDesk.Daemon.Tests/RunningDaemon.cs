@@ -8,8 +8,11 @@ namespace UsenetDesk.Daemon.Tests {
     internal sealed class RunningDaemon : IAsyncDisposable {
         private readonly WebApplication _app;
 
-        private RunningDaemon(UserFolder folder, WebApplication app) {
+        private readonly bool _deleteFolder;
+
+        private RunningDaemon(UserFolder folder, WebApplication app, bool deleteFolder) {
             Folder = folder;
+            _deleteFolder = deleteFolder;
             _app = app;
             Client = new DaemonClient(folder);
         }
@@ -24,12 +27,12 @@ namespace UsenetDesk.Daemon.Tests {
             return folder;
         }
 
-        public static async Task<RunningDaemon> StartAsync(UserFolder? folder = null) {
+        public static async Task<RunningDaemon> StartAsync(UserFolder? folder = null, bool deleteFolder = true) {
             folder ??= NewFolder();
             var app = DaemonHost.Build(folder, []);
             await DaemonHost.PrepareAsync(app, CancellationToken.None);
             await app.StartAsync();
-            return new RunningDaemon(folder, app);
+            return new RunningDaemon(folder, app, deleteFolder);
         }
 
         public async ValueTask DisposeAsync() {
@@ -37,7 +40,7 @@ namespace UsenetDesk.Daemon.Tests {
             await _app.StopAsync();
             await _app.DisposeAsync();
             Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-            if (Directory.Exists(Folder.Root)) {
+            if (_deleteFolder && Directory.Exists(Folder.Root)) {
                 Directory.Delete(Folder.Root, recursive: true);
             }
         }

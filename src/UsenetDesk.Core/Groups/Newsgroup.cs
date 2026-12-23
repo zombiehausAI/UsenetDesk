@@ -14,5 +14,8 @@ namespace UsenetDesk.Core.Groups {
 
         /// <summary>Overrides the global header retention for this group. Null means use the default.</summary>
         public RetentionPeriod? Retention { get; set; }
+
+        /// <summary>Posts to this group go through this server instead of the default posting server. Null means use the default.</summary>
+        public Guid? PostingServerId { get; set; }
     }
 }

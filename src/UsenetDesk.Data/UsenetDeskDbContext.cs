@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
+using UsenetDesk.Core.Posting;
 using UsenetDesk.Core.Servers;
 using UsenetDesk.Core.Settings;
 using UsenetDesk.Data.Configuration;
@@ -24,6 +25,10 @@ namespace UsenetDesk.Data {
 
         public DbSet<Setting> Settings => Set<Setting>();
 
+        public DbSet<Identity> Identities => Set<Identity>();
+
+        public DbSet<Draft> Drafts => Set<Draft>();
+
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder) {
             configurationBuilder.Properties<DateTimeOffset>().HaveConversion<UnixTimeConverter>();
             configurationBuilder.Properties<DateTimeOffset?>().HaveConversion<NullableUnixTimeConverter>();
@@ -36,6 +41,8 @@ namespace UsenetDesk.Data {
             modelBuilder.ApplyConfiguration(new ArticleConfiguration());
             modelBuilder.ApplyConfiguration(new ArticleLocationConfiguration());
             modelBuilder.ApplyConfiguration(new SettingConfiguration());
+            modelBuilder.ApplyConfiguration(new IdentityConfiguration());
+            modelBuilder.ApplyConfiguration(new DraftConfiguration());
         }
     }
 }
