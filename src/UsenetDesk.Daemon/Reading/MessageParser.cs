@@ -35,6 +35,30 @@ namespace UsenetDesk.Daemon.Reading {
                 HeaderText(message));
         }
 
+        /// <summary>Decodes one attachment. The content type is decided from the bytes, never from the declared type or file name.</summary>
+        public static async Task<AttachmentData> ExtractAttachmentAsync(byte[] raw, int index, CancellationToken cancellationToken) {
+            using var stream = new MemoryStream(raw);
+            var message = await MimeMessage.LoadAsync(stream, cancellationToken);
+            var entity = message.Attachments.ElementAtOrDefault(index) as MimePart;
+            if (entity?.Content is not { } content) {
+                throw new KeyNotFoundException("That attachment is not in this message.");
+            }
+
+            using var decoded = new MemoryStream();
+            await content.DecodeToAsync(decoded, cancellationToken);
+            var bytes = decoded.ToArray();
+            var type = ImageSniffer.Detect(bytes) ?? "application/octet-stream";
+            var name = TextSanitizer.ForSingleLine(entity.FileName ?? entity.ContentType.Name ?? $"attachment-{index + 1}");
+            return new AttachmentData(SafeFileName(name), type, bytes);
+        }
+
+        /// <summary>A file name that cannot escape its folder or hide as something else.</summary>
+        public static string SafeFileName(string name) {
+            var leaf = Path.GetFileName(name.Replace('\\', '/'));
+            var cleaned = new string(leaf.Where(c => !char.IsControl(c) && c is not ('/' or '\\' or ':' or '*' or '?' or '"' or '<' or '>' or '|')).ToArray()).Trim(' ', '.');
+            return cleaned.Length == 0 ? "attachment" : cleaned.Length > 120 ? cleaned[..120] : cleaned;
+        }
+
         private static string BodyText(MimeMessage message) {
             if (message.TextBody is { } plain) {
                 return plain;

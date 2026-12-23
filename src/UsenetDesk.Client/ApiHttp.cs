@@ -33,6 +33,25 @@ namespace UsenetDesk.Client {
             }, cancellationToken);
         }
 
+        /// <summary>For binary answers: returns the successful response, or throws the daemon's own explanation.</summary>
+        public async Task<HttpResponseMessage> SendRawAsync(HttpMethod method, string path, CancellationToken cancellationToken) {
+            var response = await RawAsync(() => _http.SendAsync(new HttpRequestMessage(method, path), cancellationToken), cancellationToken);
+            if (!response.IsSuccessStatusCode) {
+                using (response) {
+                    ProblemInfo? problem = null;
+                    try {
+                        problem = await response.Content.ReadFromJsonAsync<ProblemInfo>(cancellationToken);
+                    } catch (System.Text.Json.JsonException) {
+                        // Not one of our answers.
+                    }
+
+                    throw new DaemonApiException(response.StatusCode, problem ?? new ProblemInfo("The request failed", $"The background service answered {(int)response.StatusCode}. Try again."));
+                }
+            }
+
+            return response;
+        }
+
         private static async Task<HttpResponseMessage> RawAsync(Func<Task<HttpResponseMessage>> call, CancellationToken cancellationToken) {
             try {
                 return await call();

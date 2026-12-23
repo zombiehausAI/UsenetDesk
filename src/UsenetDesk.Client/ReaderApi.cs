@@ -17,6 +17,13 @@ namespace UsenetDesk.Client {
             return _http.GetAsync<ArticleContentDto>(ApiRoutes.Article(articleId), cancellationToken);
         }
 
+        /// <summary>Downloads one attachment. The type reported is decided from the file's contents.</summary>
+        public async Task<AttachmentData> GetAttachmentAsync(Guid articleId, int index, CancellationToken cancellationToken) {
+            using var response = await _http.SendRawAsync(HttpMethod.Get, ApiRoutes.Attachment(articleId, index), cancellationToken);
+            var name = response.Headers.TryGetValues("X-Attachment-Name", out var values) ? Uri.UnescapeDataString(values.First()) : "attachment";
+            return new AttachmentData(name, response.Content.Headers.ContentType?.MediaType ?? "application/octet-stream", await response.Content.ReadAsByteArrayAsync(cancellationToken));
+        }
+
         public Task MarkReadAsync(IReadOnlyList<Guid> articleIds, bool read, CancellationToken cancellationToken) {
             return _http.SendNoContentAsync(HttpMethod.Post, ApiRoutes.MarkRead, new MarkReadRequest(articleIds, read), cancellationToken);
         }

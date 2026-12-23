@@ -56,6 +56,10 @@ namespace UsenetDesk.Core.Api {
             return $"{Drafts}/{id}/send";
         }
 
+        public static string Attachment(Guid articleId, int index) {
+            return $"/api/articles/{articleId}/attachments/{index}";
+        }
+
         public static string Article(Guid id) {
             return $"/api/articles/{id}";
         }
