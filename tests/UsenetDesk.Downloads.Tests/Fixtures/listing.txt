@@ -1,0 +1,32 @@
+
+7-Zip (z) 26.04 (x64)
+
+Listing archive: x.7z
+
+--
+Path = x.7z
+Type = 7z
+Physical Size = 184
+
+----------
+Path = t
+Folder = +
+Size = 0
+Attributes = D drwxr-xr-x
+
+Path = t/a.txt
+Size = 3
+Packed Size = 18
+Attributes = A -rw-r--r--
+Encrypted = -
+
+Path = t/link
+Size = 11
+Attributes = A lrwxrwxrwx
+Encrypted = -
+
+Path = secret.bin
+Size = 10
+Attributes = A -rw-r--r--
+Encrypted = +
+
