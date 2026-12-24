@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>UsenetDesk.Downloads</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsenetDesk.Core\UsenetDesk.Core.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Nntp\UsenetDesk.Nntp.csproj" />
+  </ItemGroup>
+
+</Project>

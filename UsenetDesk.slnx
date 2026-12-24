@@ -3,6 +3,7 @@
     <Project Path="src/UsenetDesk.Core/UsenetDesk.Core.csproj" />
     <Project Path="src/UsenetDesk.Client/UsenetDesk.Client.csproj" />
     <Project Path="src/UsenetDesk.Daemon/UsenetDesk.Daemon.csproj" />
+    <Project Path="src/UsenetDesk.Downloads/UsenetDesk.Downloads.csproj" />
     <Project Path="src/UsenetDesk.Newznab/UsenetDesk.Newznab.csproj" />
     <Project Path="src/UsenetDesk.Tui/UsenetDesk.Tui.csproj" />
     <Project Path="src/UsenetDesk.Data/UsenetDesk.Data.csproj" />
@@ -14,6 +15,7 @@
     <Project Path="tests/UsenetDesk.Architecture.Tests/UsenetDesk.Architecture.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Core.Tests/UsenetDesk.Core.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Daemon.Tests/UsenetDesk.Daemon.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.Downloads.Tests/UsenetDesk.Downloads.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Data.Tests/UsenetDesk.Data.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Nntp.Tests/UsenetDesk.Nntp.Tests.csproj" />
     <Project Path="tests/UsenetDesk.Newznab.Tests/UsenetDesk.Newznab.Tests.csproj" />
