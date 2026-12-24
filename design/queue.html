@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsenetDesk · Queue (mockup)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="discussions.css">
+<link rel="stylesheet" href="queue.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L4 13l6 5v-3c6 0 9 1 10 5 0-6-3-10-10-10z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 5v6h-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 9a12 12 0 016-3M9 13a7 7 0 013-1M12 19.5v.01M19 9a12 12 0 00-3-2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M8 11h6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</svg>
+
+<div class="mock" role="toolbar" aria-label="Mockup controls (not part of the app)">
+  <b>Mockup</b>
+  <span>State:</span>
+  <button data-set="normal" aria-pressed="true">Busy queue</button>
+  <button data-set="empty" aria-pressed="false">Empty</button>
+  <button data-set="loading" aria-pressed="false">Loading</button>
+  <button data-set="offline" aria-pressed="false">Offline</button>
+  <button data-set="error" aria-pressed="false">Error</button>
+  <span>Theme:</span>
+  <button id="theme">Toggle light/dark</button>
+</div>
+
+<div class="queue-app">
+  <nav class="rail" aria-label="Sections">
+    <div class="logo" aria-hidden="true">U</div>
+    <button><svg class="icon"><use href="#i-chat"/></svg>Discuss</button>
+    <button><svg class="icon"><use href="#i-box"/></svg>Binaries</button>
+    <button><svg class="icon"><use href="#i-search"/></svg>Search</button>
+    <button aria-current="page"><svg class="icon"><use href="#i-queue"/></svg>Queue</button>
+    <div class="spacer"></div>
+    <div class="health" title="Servers: 2 of 2 connected"><span class="dot"></span>2 servers</div>
+    <button><svg class="icon"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+
+  <section class="pane" aria-label="Queue">
+    <header><h2>Queue</h2>
+      <button class="btn" data-show="normal"><svg class="icon"><use href="#i-plus"/></svg>Add an NZB file…</button>
+      <button class="btn" data-show="empty"><svg class="icon"><use href="#i-plus"/></svg>Add an NZB file…</button>
+    </header>
+    <div class="summary" data-show="normal"><span><b>3</b> active</span><span><b>1</b> waiting</span><span class="grow"></span><span>Downloading to <b>~/Downloads/UsenetDesk</b></span></div>
+    <div class="banner" data-show="offline"><svg class="icon"><use href="#i-wifi-off"/></svg><span class="grow">The background service is not running. Downloads continue once it is back.</span><button class="btn">Try again</button></div>
+
+    <div class="scroll" data-show="normal" role="list" aria-label="Downloads">
+      <div class="section-label">In progress</div>
+      <div class="job " role="listitem"><div><div class="title">ubuntu-26.04-desktop-amd64.iso</div><div class="meta">Downloading · 3.8 of 6.1 GB · 62%</div></div><div class="actions"><span class="tag">Downloading</span><button class="iconbtn" aria-label="Pause" title="Pause"><svg class="icon"><use href="#i-pause"/></svg></button><button class="iconbtn" aria-label="Remove" title="Remove"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="ubuntu-26.04-desktop-amd64.iso"><i style="width:62%"></i></div></div>
+      <div class="job " role="listitem"><div><div class="title">Ubuntu.26.04.LTS.Desktop.amd64-NSW</div><div class="meta">Repairing with PAR2 · 6.0 GB</div></div><div class="actions"><span class="tag warn">Verifying</span><button class="iconbtn" aria-label="Remove" title="Remove"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Ubuntu.26.04.LTS.Desktop.amd64-NSW"><i style="width:100%"></i></div></div>
+      <div class="job paused" role="listitem"><div><div class="title">Linux.Magazine.Issue.312</div><div class="meta">Paused · 120 of 310 MB · 39%</div></div><div class="actions"><span class="tag">Paused</span><button class="iconbtn" aria-label="Resume" title="Resume"><svg class="icon"><use href="#i-play"/></svg></button><button class="iconbtn" aria-label="Remove" title="Remove"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="39" aria-valuemin="0" aria-valuemax="100" aria-label="Linux.Magazine.Issue.312"><i style="width:39%"></i></div></div>
+      <div class="job " role="listitem"><div><div class="title">Debian.13.netinst.arm64</div><div class="meta">Waiting · 640 MB</div></div><div class="actions"><span class="tag">Queued</span><button class="iconbtn" aria-label="Pause" title="Pause"><svg class="icon"><use href="#i-pause"/></svg></button><button class="iconbtn" aria-label="Remove" title="Remove"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Debian.13.netinst.arm64"><i style="width:0%"></i></div></div>
+
+      <div class="section-label">Finished</div>
+      <div class="job done" role="listitem"><div><div class="title">Fedora.43.Workstation.x86_64</div><div class="meta">Completed today · unpacked · 2.2 GB</div></div><div class="actions"><span class="tag good">Done</span><button class="iconbtn" aria-label="Open the folder" title="Open the folder"><svg class="icon"><use href="#i-folder"/></svg></button><button class="iconbtn" aria-label="Clear from the list" title="Clear from the list"><svg class="icon"><use href="#i-trash"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Fedora.43.Workstation.x86_64"><i style="width:100%"></i></div></div>
+      <div class="job failed" role="listitem"><div><div class="title">Rare.Concert.2019.1080p</div><div class="meta">Failed · 1.4 GB</div></div><div class="actions"><span class="tag bad">Failed</span><button class="iconbtn" aria-label="Try again" title="Try again"><svg class="icon"><use href="#i-refresh"/></svg></button><button class="iconbtn" aria-label="Clear from the list" title="Clear from the list"><svg class="icon"><use href="#i-trash"/></svg></button></div><div class="bar" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Rare.Concert.2019.1080p"><i style="width:71%"></i></div><div class="why">Too many articles are missing on your servers (214 of 1,903), so PAR2 could not repair it. Another server or indexer may still have them.</div></div>
+
+    </div>
+
+    <div class="state" data-show="empty"><div><div class="art"><svg class="icon"><use href="#i-queue"/></svg></div><h3>Nothing downloading</h3><p>Find a release in Search, or add an NZB file you already have. Finished downloads appear here with a button to open their folder.</p><button class="btn primary"><svg class="icon"><use href="#i-search"/></svg>Search releases</button></div></div>
+    <div data-show="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="state error" data-show="error"><div><div class="art"><svg class="icon"><use href="#i-warn"/></svg></div><h3>The queue could not be loaded</h3><p>The background service answered with an error. Nothing was lost; your downloads are stored on disk.</p><button class="btn primary"><svg class="icon"><use href="#i-refresh"/></svg>Try again</button></div></div>
+  </section>
+</div>
+
+<script>
+  const apply = (state) => {
+    document.body.dataset.state = state;
+    document.querySelectorAll("[data-show]").forEach((el) => { el.hidden = !el.dataset.show.split(" ").includes(state); });
+    document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === state)));
+  };
+  document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.set)));
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+  apply(new URLSearchParams(location.search).get("state") || "normal");
+</script>
+</body>
+</html>
