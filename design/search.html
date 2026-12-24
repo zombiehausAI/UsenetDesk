@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsenetDesk · Search (mockup)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="discussions.css">
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L4 13l6 5v-3c6 0 9 1 10 5 0-6-3-10-10-10z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 5v6h-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 9a12 12 0 016-3M9 13a7 7 0 013-1M12 19.5v.01M19 9a12 12 0 00-3-2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M8 11h6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></symbol>
+</svg>
+
+<div class="mock" role="toolbar" aria-label="Mockup controls (not part of the app)">
+  <b>Mockup</b>
+  <span>State:</span>
+  <button data-set="normal" aria-pressed="true">Releases</button>
+  <button data-set="messages" aria-pressed="false">Messages</button>
+  <button data-set="start" aria-pressed="false">Nothing searched yet</button>
+  <button data-set="none" aria-pressed="false">No results</button>
+  <button data-set="no-indexers" aria-pressed="false">No indexers</button>
+  <button data-set="loading" aria-pressed="false">Searching</button>
+  <button data-set="partial" aria-pressed="false">One indexer failed</button>
+  <button data-set="error" aria-pressed="false">All failed</button>
+  <span>Theme:</span>
+  <button id="theme">Toggle light/dark</button>
+</div>
+
+<div class="search-app">
+  <nav class="rail" aria-label="Sections">
+    <div class="logo" aria-hidden="true">U</div>
+    <button><svg class="icon"><use href="#i-chat"/></svg>Discuss</button>
+    <button><svg class="icon"><use href="#i-box"/></svg>Binaries</button>
+    <button aria-current="page"><svg class="icon"><use href="#i-search"/></svg>Search</button>
+    <button><svg class="icon"><use href="#i-queue"/></svg>Queue</button>
+    <div class="spacer"></div>
+    <div class="health" title="Servers: 2 of 2 connected"><span class="dot"></span>2 servers</div>
+    <button><svg class="icon"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+
+  <section class="pane" aria-label="Search">
+    <div class="scopes" role="tablist" aria-label="What to search">
+      <button role="tab" data-set="normal" aria-selected="true">Releases (indexers)</button>
+      <button role="tab" data-set="messages" aria-selected="false">Messages (your downloaded headers)</button>
+    </div>
+    <div class="bigsearch">
+      <label class="search"><svg class="icon"><use href="#i-search"/></svg><span class="sr">Search</span><input value="ubuntu 26.04 desktop" placeholder="Search releases"></label>
+      <button class="btn primary">Search</button>
+    </div>
+    <div class="filters" data-show="normal partial loading none">
+      <span>Category</span><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Software</button><button class="chip" aria-pressed="false">Audio</button><button class="chip" aria-pressed="false">Video</button><button class="chip" aria-pressed="false">Books</button>
+      <span>Indexers</span><button class="chip" aria-pressed="true">NZBgeek</button><button class="chip" aria-pressed="true">DrunkenSlug</button>
+    </div>
+    <div class="filters" data-show="messages">
+      <span>Group</span><button class="chip" aria-pressed="true">All subscribed</button><button class="chip" aria-pressed="false">comp.lang.rust</button>
+      <span>Time</span><button class="chip" aria-pressed="true">Any</button><button class="chip" aria-pressed="false">Past month</button>
+    </div>
+
+    <div class="banner" data-show="partial"><svg class="icon"><use href="#i-warn"/></svg><span class="grow">DrunkenSlug did not answer (timed out). Showing results from NZBgeek only.</span><button class="btn">Retry</button></div>
+
+    <!-- Releases -->
+    <div class="scroll" data-show="normal partial" role="listbox" aria-label="Releases">
+      <div class="result" role="option" aria-selected="true"><div><div class="title">ubuntu-26.04-desktop-amd64.iso</div><div class="meta">NZBgeek · alt.binaries.linux · posted 3 days ago</div></div><span class="tag good">Software</span><span class="num">6.1 GB</span><span class="num muted">412 grabs</span></div>
+      <div class="result" role="option" aria-selected="false"><div><div class="title">Ubuntu.26.04.LTS.Desktop.amd64-NSW</div><div class="meta">DrunkenSlug, NZBgeek · alt.binaries.linux · posted 4 days ago</div></div><span class="tag good">Software</span><span class="num">6.0 GB</span><span class="num muted">96 grabs</span></div>
+      <div class="result" role="option" aria-selected="false"><div><div class="title">ubuntu-26.04-desktop-arm64.iso</div><div class="meta">NZBgeek · alt.binaries.linux · posted 5 days ago</div></div><span class="tag good">Software</span><span class="num">5.8 GB</span><span class="num muted">17 grabs</span></div>
+      <div class="result" role="option" aria-selected="false"><div><div class="title">Ubuntu 26.04 documentation PDF</div><div class="meta">NZBgeek · alt.binaries.ebooks · posted 2 weeks ago</div></div><span class="tag">Books</span><span class="num">48 MB</span><span class="num muted">3 grabs</span></div>
+    </div>
+
+    <!-- Messages -->
+    <div class="scroll" data-show="messages" role="list" aria-label="Messages">
+      <div class="result hit" role="listitem" tabindex="0"><div><div class="title">Re: Async closures stabilised: what changes for library authors?</div><div class="meta">comp.lang.rust · Maya Okafor · yesterday</div><div class="snippet">…the <mark>async</mark> closure syntax removes most of the boxing we used to need…</div></div></div>
+      <div class="result hit" role="listitem" tabindex="0"><div><div class="title">Cargo 1.9 and sparse registries</div><div class="meta">comp.lang.rust · J. Lindqvist · 4 days ago</div><div class="snippet">…the registry is <mark>async</mark> by default, and the old index is only fetched when…</div></div></div>
+    </div>
+
+    <div class="state" data-show="start"><div><div class="art"><svg class="icon"><use href="#i-search"/></svg></div><h3>Search releases</h3><p>Type what you are looking for and press Enter. Every indexer you have set up is searched at once, and duplicates are merged.</p></div></div>
+    <div class="state" data-show="none"><div><div class="art"><svg class="icon"><use href="#i-inbox"/></svg></div><h3>Nothing found</h3><p>No indexer had a release for "ubuntu 26.04 desktop". Try fewer words, or another category.</p></div></div>
+    <div class="state" data-show="no-indexers"><div><div class="art"><svg class="icon"><use href="#i-box"/></svg></div><h3>No indexer yet</h3><p>Add the address and API key from your indexer to search for releases. Message search still works without one.</p><button class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>Add an indexer</button></div></div>
+    <div data-show="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="state error" data-show="error"><div><div class="art"><svg class="icon"><use href="#i-wifi-off"/></svg></div><h3>No indexer answered</h3><p>NZBgeek: the API key was refused. DrunkenSlug: timed out.</p><button class="btn primary"><svg class="icon"><use href="#i-refresh"/></svg>Try again</button></div></div>
+  </section>
+
+  <!-- Detail -->
+  <aside class="pane detail" aria-label="Details">
+    <div data-show="normal partial">
+      <h3>ubuntu-26.04-desktop-amd64.iso</h3>
+      <dl class="facts">
+        <dt>Size</dt><dd>6.1 GB</dd>
+        <dt>Posted</dt><dd>3 days ago by uploader@example.invalid</dd>
+        <dt>Group</dt><dd>alt.binaries.linux</dd>
+        <dt>Found on</dt><dd>NZBgeek</dd>
+      </dl>
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap"><button class="btn primary"><svg class="icon"><use href="#i-save"/></svg>Download</button><button class="btn">Download with a password…</button></div>
+      <p class="muted">Goes to the queue, repaired and unpacked automatically. The download folder is set in Settings.</p>
+    </div>
+    <div data-show="messages"><h3>Re: Async closures stabilised…</h3><p class="muted">Opens in Discuss, with the thread around it.</p><button class="btn primary"><svg class="icon"><use href="#i-chat"/></svg>Open in Discuss</button></div>
+  </aside>
+</div>
+
+<script>
+  const apply = (state) => {
+    document.body.dataset.state = state;
+    document.querySelectorAll("[data-show]").forEach((el) => { el.hidden = !el.dataset.show.split(" ").includes(state); });
+    document.querySelectorAll(".mock [data-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === state)));
+    document.querySelectorAll(".scopes [data-set]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.set === state || (state !== "messages" && b.dataset.set === "normal"))));
+  };
+  document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.set)));
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+  apply(new URLSearchParams(location.search).get("state") || "normal");
+</script>
+</body>
+</html>
