@@ -31,7 +31,7 @@
             @foreach (var section in Sections()) {
                 <div class="group-label">@section.Label</div>
                 @foreach (var group in section.Groups) {
-                    <div class="group @(group.Unread > 0 ? "unread" : null)" role="option" tabindex="0" aria-selected="@(Model.SelectedGroup?.Id == group.Id)"
+                    <div class="group @(group.Unread > 0 ? "unread" : null)" role="option" tabindex="0" aria-selected="@Aria.Flag(Model.SelectedGroup?.Id == group.Id)"
                          @onclick="() => Model.SelectGroupAsync(group.Id)" @onkeydown="e => KeySelect(e, group.Id)">
                         <span class="name">@group.Name</span>
                         @if (group.Unread > 0) {

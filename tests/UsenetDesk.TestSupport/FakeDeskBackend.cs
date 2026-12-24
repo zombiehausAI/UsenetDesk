@@ -1,6 +1,7 @@
 using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
+using UsenetDesk.Core.Indexers;
 using UsenetDesk.Core.Posting;
 using UsenetDesk.Client;
 
@@ -31,6 +32,24 @@ namespace UsenetDesk.TestSupport {
         public ServerInput? CreatedServer { get; private set; }
 
         public bool TestOk { get; set; } = true;
+
+        public List<IndexerDto> Indexers { get; } = [];
+
+        public List<SearchResult> Releases { get; } = [];
+
+        public Dictionary<string, string> IndexerFailures { get; } = [];
+
+        public SearchQuery? LastReleaseQuery { get; private set; }
+
+        public List<DownloadDto> Downloads { get; } = [];
+
+        public List<AddIndexerDownloadRequest> AddedReleases { get; } = [];
+
+        public List<AddDownloadRequest> AddedNzbs { get; } = [];
+
+        public List<(string Action, Guid Id)> DownloadActions { get; } = [];
+
+        public IndexerInput? CreatedIndexer { get; private set; }
 
         public Task<IReadOnlyList<ServerDto>> ListServersAsync(CancellationToken cancellationToken) {
             return Task.FromResult<IReadOnlyList<ServerDto>>(Servers);
@@ -125,6 +144,60 @@ namespace UsenetDesk.TestSupport {
         public Task<PostResultDto> SendAsync(Guid draftId, Guid? serverId, CancellationToken cancellationToken) {
             Sent.Add(draftId);
             return Task.FromResult(new PostResultDto("<id@x>", serverId ?? Guid.Empty, "Test server", false));
+        }
+
+        public Task<IReadOnlyList<IndexerDto>> ListIndexersAsync(CancellationToken cancellationToken) {
+            return Task.FromResult<IReadOnlyList<IndexerDto>>(Indexers.ToList());
+        }
+
+        public Task<IndexerTestResult> TestIndexerAsync(IndexerInput input, CancellationToken cancellationToken) {
+            return Task.FromResult(new IndexerTestResult(TestOk, TestOk ? "Connected." : "The API key was refused.", true, true, 12));
+        }
+
+        public Task<IndexerDto> CreateIndexerAsync(IndexerInput input, CancellationToken cancellationToken) {
+            CreatedIndexer = input;
+            var indexer = new IndexerDto(Guid.NewGuid(), input.Name, input.BaseUrl, true, input.Enabled, input.Priority, input.MinSecondsBetweenRequests);
+            Indexers.Add(indexer);
+            return Task.FromResult(indexer);
+        }
+
+        public Task<ReleaseSearchResponse> SearchReleasesAsync(SearchQuery query, CancellationToken cancellationToken) {
+            LastReleaseQuery = query;
+            return Task.FromResult(new ReleaseSearchResponse(Releases.ToList(), new Dictionary<string, string>(IndexerFailures)));
+        }
+
+        public Task<IReadOnlyList<DownloadDto>> ListDownloadsAsync(CancellationToken cancellationToken) {
+            return Task.FromResult<IReadOnlyList<DownloadDto>>(Downloads.ToList());
+        }
+
+        public Task<DownloadDto> AddNzbAsync(AddDownloadRequest request, CancellationToken cancellationToken) {
+            AddedNzbs.Add(request);
+            return Task.FromResult(Job(request.Name ?? "nzb"));
+        }
+
+        public Task<DownloadDto> AddReleaseAsync(AddIndexerDownloadRequest request, CancellationToken cancellationToken) {
+            AddedReleases.Add(request);
+            return Task.FromResult(Job(request.Name));
+        }
+
+        public Task PauseDownloadAsync(Guid id, CancellationToken cancellationToken) {
+            DownloadActions.Add(("pause", id));
+            return Task.CompletedTask;
+        }
+
+        public Task ResumeDownloadAsync(Guid id, CancellationToken cancellationToken) {
+            DownloadActions.Add(("resume", id));
+            return Task.CompletedTask;
+        }
+
+        public Task RemoveDownloadAsync(Guid id, bool deleteFiles, CancellationToken cancellationToken) {
+            DownloadActions.Add((deleteFiles ? "remove-files" : "remove", id));
+            Downloads.RemoveAll(d => d.Id == id);
+            return Task.CompletedTask;
+        }
+
+        private static DownloadDto Job(string name) {
+            return new DownloadDto(Guid.NewGuid(), name, Core.Downloads.DownloadState.Queued, 0, 0, 0, string.Empty, true, DateTimeOffset.UtcNow, null, string.Empty);
         }
 
         private static DraftDto Draft(string groups, string subject, string body) {

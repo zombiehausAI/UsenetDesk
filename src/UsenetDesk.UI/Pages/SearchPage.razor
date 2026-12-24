@@ -1,0 +1,102 @@
+@inherits WatchingComponent
+@inject SearchViewModel Model
+
+<div class="search-app">
+    <Rail />
+
+    <section class="pane" aria-label="Search">
+        <div class="scopes" role="tablist" aria-label="What to search">
+            <button role="tab" aria-selected="@Aria.Flag(Model.Scope == SearchScope.Releases)" @onclick="() => Model.SetScope(SearchScope.Releases)">Releases (indexers)</button>
+            <button role="tab" aria-selected="@Aria.Flag(Model.Scope == SearchScope.Messages)" @onclick="() => Model.SetScope(SearchScope.Messages)">Messages (your downloaded headers)</button>
+        </div>
+
+        @if (Model.Phase != SearchPhase.NoIndexers) {
+            <form class="bigsearch" @onsubmit="Model.SearchAsync">
+                <label class="search"><Icon Name="i-search" Rem="1" /><span class="sr">Search</span><input @bind="Model.Text" @bind:event="oninput" placeholder="@(Model.Scope == SearchScope.Releases ? "Search releases" : "Search messages")" /></label>
+                <button type="submit" class="btn primary" disabled="@(Model.Phase == SearchPhase.Loading)">Search</button>
+            </form>
+        }
+
+        @if (Model.Scope == SearchScope.Releases && Model.Phase != SearchPhase.NoIndexers) {
+            <div class="filters" role="group" aria-label="Category">
+                <span>Category</span>
+                @foreach (var category in Enum.GetValues<ReleaseCategory>()) {
+                    <button class="chip" aria-pressed="@Aria.Flag(Model.Category == category)" @onclick="() => Model.SetCategoryAsync(category)">@category</button>
+                }
+            </div>
+        }
+
+        @if (Model.Notice.Length > 0) {
+            <Banner Text="@Model.Notice" Offline="Model.NoticeIsOffline" Good="Model.NoticeIsGood" IsBad="!Model.NoticeIsOffline && !Model.NoticeIsGood">
+                <button class="btn" @onclick="Model.DismissAndRedraw">Dismiss</button>
+            </Banner>
+        }
+
+        @if (Model.Phase == SearchPhase.Results && Model.Problems.Count > 0) {
+            <Banner Text="@string.Join(" · ", Model.Problems.Select(Clean))" IsBad="false">
+                <button class="btn" @onclick="Model.SearchAsync">Retry</button>
+            </Banner>
+        }
+
+        @switch (Model.Phase) {
+            case SearchPhase.Start:
+                <StatePanel Icon="i-search" Title="@(Model.Scope == SearchScope.Releases ? "Search releases" : "Search messages")" Text="@(Model.Scope == SearchScope.Releases ? "Type what you are looking for and press Enter. Every indexer you have set up is searched at once, and duplicates are merged." : "Searches the messages you have already downloaded, in every subscribed group.")" />
+                break;
+            case SearchPhase.Loading:
+                <div aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+                break;
+            case SearchPhase.None:
+                <StatePanel Icon="i-inbox" Title="Nothing found" Text="@($"No result for “{Clean(Model.Text)}”. Try fewer words{(Model.Scope == SearchScope.Releases ? ", or another category" : string.Empty)}.")" />
+                break;
+            case SearchPhase.NoIndexers:
+                <IndexerForm />
+                break;
+            case SearchPhase.Failed:
+                <StatePanel Icon="i-wifi-off" IsError="true" Title="No indexer answered" Text="@string.Join(" ", Model.Problems.Select(Clean))">
+                    <button class="btn primary" @onclick="Model.SearchAsync"><Icon Name="i-refresh" />Try again</button>
+                </StatePanel>
+                break;
+            default:
+                <div class="scroll" role="listbox" aria-label="Results">
+                    @if (Model.Scope == SearchScope.Releases) {
+                        @foreach (var release in Model.Releases) {
+                            var item = release;
+                            <div class="result" role="option" tabindex="0" aria-selected="@Aria.Flag(item == Model.SelectedRelease)" @onclick="() => Model.Select(item)" @onkeydown="e => Pick(e, () => Model.Select(item))">
+                                <div><div class="title">@Clean(item.Title)</div><div class="meta">@Clean(item.IndexerName) · @Clean(item.Group) · posted @RelativeTime.Format(item.PostedAt, DateTimeOffset.UtcNow)</div></div>
+                                @if (item.Category.Length > 0) { <span class="tag">@Clean(item.Category)</span> } else { <span></span> }
+                                <span class="num">@ByteSize.Format(item.Size)</span>
+                                <span class="num muted">@item.Grabs grabs</span>
+                            </div>
+                        }
+                    } else {
+                        @foreach (var message in Model.Messages) {
+                            var item = message;
+                            <div class="result" role="option" tabindex="0" aria-selected="@Aria.Flag(item == Model.SelectedMessage)" @onclick="() => Model.Select(item)" @onkeydown="e => Pick(e, () => Model.Select(item))">
+                                <div><div class="title">@Clean(item.Subject)</div><div class="meta">@Clean(item.From) · @RelativeTime.Format(item.Date, DateTimeOffset.UtcNow)</div></div>
+                            </div>
+                        }
+                    }
+                </div>
+                break;
+        }
+    </section>
+
+    <aside class="pane detail" aria-label="Details">
+        <ReleaseDetail />
+    </aside>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync() {
+        Watch(Model);
+        await Model.InitializeAsync();
+    }
+
+    private static string Clean(string text) => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(text);
+
+    private static void Pick(KeyboardEventArgs e, Action select) {
+        if (e.Key is "Enter" or " ") {
+            select();
+        }
+    }
+}

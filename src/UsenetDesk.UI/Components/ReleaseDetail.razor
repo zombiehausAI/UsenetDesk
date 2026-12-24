@@ -1,0 +1,42 @@
+@inherits WatchingComponent
+@inject SearchViewModel Model
+
+@if (Model.Scope == SearchScope.Releases && Model.SelectedRelease is { } release) {
+    <h3>@Clean(release.Title)</h3>
+    <dl class="facts">
+        <dt>Size</dt><dd>@ByteSize.Format(release.Size)</dd>
+        <dt>Posted</dt><dd>@RelativeTime.Format(release.PostedAt, DateTimeOffset.UtcNow)@(release.Poster.Length > 0 ? $" by {Clean(release.Poster)}" : null)</dd>
+        <dt>Group</dt><dd>@Clean(release.Group)</dd>
+        <dt>Found on</dt><dd>@Clean(release.IndexerName)</dd>
+    </dl>
+    <div class="buttons">
+        <button class="btn primary" disabled="@Model.Busy" @onclick="Model.DownloadSelectedAsync"><Icon Name="i-save" />Download</button>
+    </div>
+    <p class="muted">Goes to the queue, repaired and unpacked automatically.</p>
+} else if (Model.Scope == SearchScope.Messages && Model.SelectedMessage is { } message) {
+    <h3>@Clean(message.Subject)</h3>
+    <dl class="facts">
+        <dt>From</dt><dd>@Clean(message.From)</dd>
+        <dt>Date</dt><dd>@RelativeTime.Format(message.Date, DateTimeOffset.UtcNow)</dd>
+    </dl>
+    <p class="muted">Opens in Discuss.</p>
+    <div class="buttons"><button class="btn primary" @onclick="OpenInDiscuss"><Icon Name="i-chat" />Open in Discuss</button></div>
+}
+
+@code {
+    [Inject] private NavigationViewModel Navigation { get; set; } = default!;
+    [Inject] private DiscussionsViewModel Discussions { get; set; } = default!;
+
+    protected override void OnInitialized() {
+        Watch(Model);
+    }
+
+    private static string Clean(string text) => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(text);
+
+    private async Task OpenInDiscuss() {
+        if (Model.SelectedMessage is { } message) {
+            Navigation.Go(AppSection.Discuss);
+            await Discussions.SelectArticleAsync(message.Id);
+        }
+    }
+}

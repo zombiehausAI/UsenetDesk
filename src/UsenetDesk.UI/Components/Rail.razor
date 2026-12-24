@@ -1,12 +1,23 @@
+@inherits WatchingComponent
+@inject NavigationViewModel Navigation
+@inject DiscussionsViewModel Discussions
+
 <nav class="rail" aria-label="Sections">
     <div class="logo" aria-hidden="true">U</div>
-    <button aria-current="page"><Icon Name="i-chat" />Discuss</button>
+    <button aria-current="@Current(AppSection.Discuss)" @onclick="() => Navigation.Go(AppSection.Discuss)"><Icon Name="i-chat" />Discuss</button>
+    <button aria-current="@Current(AppSection.Search)" @onclick="() => Navigation.Go(AppSection.Search)"><Icon Name="i-search" />Search</button>
+    <button aria-current="@Current(AppSection.Queue)" @onclick="() => Navigation.Go(AppSection.Queue)"><Icon Name="i-queue" />Queue</button>
     <div class="spacer"></div>
-    <div class="health" title="@HealthTitle"><span class="dot @(ServerCount == 0 ? "warn" : null)"></span>@ServerCount @(ServerCount == 1 ? "server" : "servers")</div>
+    <div class="health" title="@HealthTitle"><span class="dot @(Discussions.ServerCount == 0 ? "warn" : null)"></span>@Discussions.ServerCount @(Discussions.ServerCount == 1 ? "server" : "servers")</div>
 </nav>
 
 @code {
-    [Parameter] public int ServerCount { get; set; }
+    protected override void OnInitialized() {
+        Watch(Navigation);
+        Watch(Discussions);
+    }
 
-    private string HealthTitle => ServerCount == 0 ? "No news server is set up yet" : $"{ServerCount} news server(s) set up";
+    private string? Current(AppSection section) => Navigation.Section == section ? "page" : null;
+
+    private string HealthTitle => Discussions.ServerCount == 0 ? "No news server is set up yet" : $"{Discussions.ServerCount} news server(s) set up";
 }

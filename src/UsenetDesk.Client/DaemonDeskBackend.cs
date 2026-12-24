@@ -1,6 +1,7 @@
 using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
+using UsenetDesk.Core.Indexers;
 
 namespace UsenetDesk.Client {
     public sealed class DaemonDeskBackend : IDeskBackend {
@@ -94,6 +95,46 @@ namespace UsenetDesk.Client {
 
         public Task<PostResultDto> SendAsync(Guid draftId, Guid? serverId, CancellationToken cancellationToken) {
             return _client.Posting.SendAsync(draftId, serverId, cancellationToken);
+        }
+
+        public Task<IReadOnlyList<IndexerDto>> ListIndexersAsync(CancellationToken cancellationToken) {
+            return _client.Indexers.ListAsync(cancellationToken);
+        }
+
+        public Task<IndexerTestResult> TestIndexerAsync(IndexerInput input, CancellationToken cancellationToken) {
+            return _client.Indexers.TestAsync(input, cancellationToken);
+        }
+
+        public Task<IndexerDto> CreateIndexerAsync(IndexerInput input, CancellationToken cancellationToken) {
+            return _client.Indexers.CreateAsync(input, cancellationToken);
+        }
+
+        public Task<ReleaseSearchResponse> SearchReleasesAsync(SearchQuery query, CancellationToken cancellationToken) {
+            return _client.Indexers.SearchAsync(query, cancellationToken);
+        }
+
+        public Task<IReadOnlyList<DownloadDto>> ListDownloadsAsync(CancellationToken cancellationToken) {
+            return _client.Downloads.ListAsync(cancellationToken);
+        }
+
+        public Task<DownloadDto> AddNzbAsync(AddDownloadRequest request, CancellationToken cancellationToken) {
+            return _client.Downloads.AddAsync(request, cancellationToken);
+        }
+
+        public Task<DownloadDto> AddReleaseAsync(AddIndexerDownloadRequest request, CancellationToken cancellationToken) {
+            return _client.Downloads.AddFromIndexerAsync(request, cancellationToken);
+        }
+
+        public Task PauseDownloadAsync(Guid id, CancellationToken cancellationToken) {
+            return _client.Downloads.PauseAsync(id, cancellationToken);
+        }
+
+        public Task ResumeDownloadAsync(Guid id, CancellationToken cancellationToken) {
+            return _client.Downloads.ResumeAsync(id, cancellationToken);
+        }
+
+        public Task RemoveDownloadAsync(Guid id, bool deleteFiles, CancellationToken cancellationToken) {
+            return _client.Downloads.RemoveAsync(id, deleteFiles, cancellationToken);
         }
     }
 }

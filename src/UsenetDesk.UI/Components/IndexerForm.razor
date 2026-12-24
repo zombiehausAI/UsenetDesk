@@ -1,0 +1,35 @@
+@inherits WatchingComponent
+@inject IndexerSetupViewModel Form
+@inject SearchViewModel Search
+
+<div class="state">
+    <div>
+        <div class="art"><Icon Name="i-box" Rem="2" /></div>
+        <h3>No indexer yet</h3>
+        <p>Add the address and API key from your indexer to search for releases. Message search still works without one.</p>
+        <form class="setup" @onsubmit="Save">
+            <div class="field"><label for="idx-name">Name</label><input id="idx-name" @bind="Form.Name" /></div>
+            <div class="field"><label for="idx-url">Address</label><input id="idx-url" @bind="Form.BaseUrl" placeholder="https://indexer.example.com" /></div>
+            <div class="field"><label for="idx-key">API key</label><input id="idx-key" type="password" @bind="Form.ApiKey" autocomplete="off" /></div>
+            @if (Form.Result.Length > 0) {
+                <div class="result-line @(Form.ResultIsGood ? "ok" : "warn")" role="status">@Form.Result</div>
+            }
+            <div class="buttons">
+                <button type="button" class="btn" disabled="@Form.Busy" @onclick="Form.TestAsync">Test</button>
+                <button type="submit" class="btn primary" disabled="@Form.Busy">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized() {
+        Watch(Form);
+    }
+
+    private async Task Save() {
+        if (await Form.SaveAsync()) {
+            await Search.InitializeAsync();
+        }
+    }
+}

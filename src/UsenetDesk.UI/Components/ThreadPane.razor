@@ -29,7 +29,7 @@
         <div class="scroll" role="listbox" aria-label="Conversations">
             <Virtualize Items="Visible" ItemSize="56" Context="row">
                 <div class="thread @(row.Node.IsRead ? null : "unread") @(row.Depth > 0 ? "reply" : null) @(row.Depth > 1 ? "deep" : null)" role="option" tabindex="0"
-                     aria-selected="@(row.Node.ArticleId == Model.SelectedArticleId)" @onclick="() => Open(row)" @onkeydown="e => Key(e, row)">
+                     aria-selected="@Aria.Flag(row.Node.ArticleId == Model.SelectedArticleId)" @onclick="() => Open(row)" @onkeydown="e => Key(e, row)">
                     <span class="mark">@if (!row.Node.IsRead) { <span class="dot" aria-label="Unread"></span> }</span>
                     <div>
                         <div class="subject">@Clean(row.Node.Subject)</div>

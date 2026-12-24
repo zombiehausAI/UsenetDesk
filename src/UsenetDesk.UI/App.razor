@@ -1,5 +1,23 @@
+@inherits WatchingComponent
 @inject UsenetDesk.UI.Theming.ThemeProvider Theme
+@inject NavigationViewModel Navigation
 
 @* The CSS is generated from theme colours that were checked as #rrggbb values, never from message text, so it is safe to emit as-is. *@
 <style>@((MarkupString)Theme.Css)</style>
-<DiscussionsPage />
+@switch (Navigation.Section) {
+    case AppSection.Search:
+        <SearchPage />
+        break;
+    case AppSection.Queue:
+        <QueuePage />
+        break;
+    default:
+        <DiscussionsPage />
+        break;
+}
+
+@code {
+    protected override void OnInitialized() {
+        Watch(Navigation);
+    }
+}

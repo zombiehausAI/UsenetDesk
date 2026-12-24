@@ -10,6 +10,7 @@ using UsenetDesk.UI.Theming;
 var folder = UserFolder.Default();
 folder.EnsureCreated();
 var images = new ImageCache();
+var picker = new NzbPicker();
 var schemeHandler = new ImageSchemeHandler(images);
 
 var builder = PhotinoBlazorApp.CreateBuilder(args);
@@ -21,6 +22,11 @@ builder.Services.AddSingleton<ThemeProvider>();
 builder.Services.AddSingleton<DiscussionsViewModel>();
 builder.Services.AddSingleton<ServerSetupViewModel>();
 builder.Services.AddSingleton<ComposeViewModel>();
+builder.Services.AddSingleton(picker);
+builder.Services.AddSingleton<NavigationViewModel>();
+builder.Services.AddSingleton<SearchViewModel>();
+builder.Services.AddSingleton<IndexerSetupViewModel>();
+builder.Services.AddSingleton<QueueViewModel>();
 builder.Services.AddSingleton(provider => new ImageViewerViewModel(images, provider.GetRequiredService<IDeskBackend>(), Path.Combine(folder.DownloadsDirectory, "pictures")));
 builder.RootComponents.Add<App>("#app");
 builder.ConfigureMainWindow(window => {
@@ -35,4 +41,5 @@ builder.ConfigureMainWindow(window => {
 });
 
 await using var app = builder.Build();
+picker.Attach(app.MainWindow);
 return app.Run();

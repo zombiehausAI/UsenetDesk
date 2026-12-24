@@ -1,6 +1,7 @@
 using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
+using UsenetDesk.Core.Indexers;
 
 namespace UsenetDesk.Client {
     /// <summary>What the front ends (window and terminal) ask of the daemon, in one place. Tests use an in-memory one, so views never need a running daemon.</summary>
@@ -46,5 +47,25 @@ namespace UsenetDesk.Client {
         Task<PostPreviewDto> PreviewAsync(Guid draftId, CancellationToken cancellationToken);
 
         Task<PostResultDto> SendAsync(Guid draftId, Guid? serverId, CancellationToken cancellationToken);
+
+        Task<IReadOnlyList<IndexerDto>> ListIndexersAsync(CancellationToken cancellationToken);
+
+        Task<IndexerTestResult> TestIndexerAsync(IndexerInput input, CancellationToken cancellationToken);
+
+        Task<IndexerDto> CreateIndexerAsync(IndexerInput input, CancellationToken cancellationToken);
+
+        Task<ReleaseSearchResponse> SearchReleasesAsync(SearchQuery query, CancellationToken cancellationToken);
+
+        Task<IReadOnlyList<DownloadDto>> ListDownloadsAsync(CancellationToken cancellationToken);
+
+        Task<DownloadDto> AddNzbAsync(AddDownloadRequest request, CancellationToken cancellationToken);
+
+        Task<DownloadDto> AddReleaseAsync(AddIndexerDownloadRequest request, CancellationToken cancellationToken);
+
+        Task PauseDownloadAsync(Guid id, CancellationToken cancellationToken);
+
+        Task ResumeDownloadAsync(Guid id, CancellationToken cancellationToken);
+
+        Task RemoveDownloadAsync(Guid id, bool deleteFiles, CancellationToken cancellationToken);
     }
 }

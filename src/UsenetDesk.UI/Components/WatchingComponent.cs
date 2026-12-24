@@ -16,7 +16,12 @@ namespace UsenetDesk.UI.Components {
                 model.Changed -= Refresh;
             }
 
+            Closed();
             GC.SuppressFinalize(this);
+        }
+
+        /// <summary>Called when the component goes away, after it stops watching.</summary>
+        protected virtual void Closed() {
         }
 
         private void Refresh() {

@@ -1,0 +1,45 @@
+@inject QueueViewModel Model
+
+<div class="job @DownloadText.Tone(Job)" role="listitem">
+    <div>
+        <div class="title">@Clean(Job.Name)</div>
+        <div class="meta">@DownloadText.Status(Job, DateTimeOffset.UtcNow)</div>
+    </div>
+    <div class="actions">
+        <span class="tag @(DownloadText.Tone(Job) is "good" or "bad" or "warn" ? DownloadText.Tone(Job) : null)">@DownloadText.Tag(Job)</span>
+        @switch (Job.State) {
+            case DownloadState.Completed:
+                <button class="iconbtn" aria-label="Open the folder" title="Open the folder" disabled="@(Job.ResultPath.Length == 0)" @onclick="OpenFolder"><Icon Name="i-folder" /></button>
+                <button class="iconbtn" aria-label="Clear from the list" title="Clear from the list" @onclick="() => Model.RemoveAsync(Job.Id)"><Icon Name="i-trash" /></button>
+                break;
+            case DownloadState.Failed:
+                <button class="iconbtn" aria-label="Try again" title="Try again" @onclick="() => Model.ResumeAsync(Job.Id)"><Icon Name="i-refresh" /></button>
+                <button class="iconbtn" aria-label="Clear from the list" title="Clear from the list" @onclick="() => Model.RemoveAsync(Job.Id)"><Icon Name="i-trash" /></button>
+                break;
+            case DownloadState.Paused:
+                <button class="iconbtn" aria-label="Resume" title="Resume" @onclick="() => Model.ResumeAsync(Job.Id)"><Icon Name="i-play" /></button>
+                <button class="iconbtn" aria-label="Remove" title="Remove" @onclick="() => Model.RemoveAsync(Job.Id)"><Icon Name="i-close" /></button>
+                break;
+            case DownloadState.Queued or DownloadState.Downloading:
+                <button class="iconbtn" aria-label="Pause" title="Pause" @onclick="() => Model.PauseAsync(Job.Id)"><Icon Name="i-pause" /></button>
+                <button class="iconbtn" aria-label="Remove" title="Remove" @onclick="() => Model.RemoveAsync(Job.Id)"><Icon Name="i-close" /></button>
+                break;
+            default:
+                break;
+        }
+    </div>
+    <div class="bar" role="progressbar" aria-valuenow="@DownloadText.Percent(Job)" aria-valuemin="0" aria-valuemax="100" aria-label="@Clean(Job.Name)"><i style="width:@(DownloadText.Percent(Job))%"></i></div>
+    @if (Job.State == DownloadState.Failed && Job.Message.Length > 0) {
+        <div class="why">@Clean(Job.Message)</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public DownloadDto Job { get; set; } = default!;
+
+    private static string Clean(string text) => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(text);
+
+    private void OpenFolder() {
+        UsenetDesk.UI.Hosting.ExternalOpener.OpenFolder(Job.ResultPath);
+    }
+}

@@ -1,0 +1,87 @@
+@inherits WatchingComponent
+@inject QueueViewModel Model
+@inject UsenetDesk.UI.Hosting.NzbPicker Picker
+@inject UsenetDesk.UI.Hosting.DaemonSession Session
+@inject NavigationViewModel Navigation
+
+<div class="queue-app">
+    <Rail />
+
+    <section class="pane" aria-label="Queue">
+        <header>
+            <h2>Queue</h2>
+            @if (Model.State == LoadState.Ready) {
+                <button class="btn" @onclick="AddFile"><Icon Name="i-plus" />Add an NZB file…</button>
+            }
+        </header>
+
+        @if (Model.Notice.Length > 0) {
+            <Banner Text="@Model.Notice" Offline="Model.NoticeIsOffline" Good="Model.NoticeIsGood" IsBad="!Model.NoticeIsOffline && !Model.NoticeIsGood">
+                @if (Model.NoticeIsOffline) { <button class="btn" @onclick="Retry">Try again</button> } else { <button class="btn" @onclick="Model.Dismiss">Dismiss</button> }
+            </Banner>
+        }
+
+        @switch (Model.State) {
+            case LoadState.Loading:
+                <div aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+                break;
+            case LoadState.Offline:
+                <StatePanel Icon="i-wifi-off" Title="Can't reach UsenetDesk's background service" Text="@Model.Message">
+                    <button class="btn primary" @onclick="Retry"><Icon Name="i-refresh" />Try again</button>
+                </StatePanel>
+                break;
+            case LoadState.Error:
+                <StatePanel Icon="i-warn" IsError="true" Title="The queue could not be loaded" Text="@Model.Message">
+                    <button class="btn primary" @onclick="Retry"><Icon Name="i-refresh" />Try again</button>
+                </StatePanel>
+                break;
+            default:
+                @if (Model.IsEmpty) {
+                    <StatePanel Icon="i-queue" Title="Nothing downloading" Text="Find a release in Search, or add an NZB file you already have. Finished downloads appear here with a button to open their folder.">
+                        <button class="btn primary" @onclick="() => Navigation.Go(AppSection.Search)"><Icon Name="i-search" />Search releases</button>
+                    </StatePanel>
+                } else {
+                    <div class="summary"><span><b>@Model.Running</b> active</span><span><b>@Model.Waiting</b> waiting</span></div>
+                    <div class="scroll" role="list" aria-label="Downloads">
+                        @if (Model.Active.Count > 0) {
+                            <div class="section-label">In progress</div>
+                            @foreach (var job in Model.Active) { <QueueRow Job="job" /> }
+                        }
+                        @if (Model.Finished.Count > 0) {
+                            <div class="section-label">Finished</div>
+                            @foreach (var job in Model.Finished) { <QueueRow Job="job" /> }
+                        }
+                    </div>
+                }
+                break;
+        }
+    </section>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync() {
+        Watch(Model);
+        await Model.LoadAsync();
+        Model.StartPolling();
+    }
+
+    protected override void Closed() {
+        Model.StopPolling();
+    }
+
+    private async Task Retry() {
+        try {
+            await Session.EnsureRunningAsync(CancellationToken.None);
+        } catch (UsenetDesk.Client.DaemonUnavailableException) {
+            // LoadAsync below shows the offline state again.
+        }
+
+        await Model.LoadAsync();
+    }
+
+    private async Task AddFile() {
+        if (await Picker.PickAsync() is { } path) {
+            await Model.AddNzbFileAsync(path);
+        }
+    }
+}

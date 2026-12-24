@@ -32,6 +32,19 @@ Run per screen, inside the real Photino window (not a desktop browser):
 - [ ] F5 fetches new headers; Esc closes the viewer or the compose sheet
 - [ ] No identity yet: the compose sheet asks for one, then continues to the editor
 
+### Search screen
+
+- [ ] No indexer: the form tests before it saves, and the Releases tab then shows the search box
+- [ ] Release search shows results, category chips refilter, the detail pane follows the selected row, Download adds a job and shows a banner
+- [ ] One indexer failing shows a banner with Retry and keeps the other results; all failing shows the error state
+- [ ] Messages tab searches stored headers; Open in Discuss shows the message
+
+### Queue screen
+
+- [ ] Empty state, busy list, failed job with its reason, and offline banner all look right
+- [ ] Pause, resume, remove, clear and Try again work; Open the folder opens the file manager
+- [ ] Add an NZB file… opens the native dialog (not automatable: check on GNOME and KDE) and queues the chosen file
+
 ## Manual terminal checklist
 
 The terminal UI is tested with scripted keys against a virtual screen. A real terminal still needs a look, in at least one of Konsole, GNOME Terminal and a plain Linux console:
