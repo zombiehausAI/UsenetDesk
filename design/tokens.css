@@ -1,0 +1,70 @@
+/* Design tokens. Colours match src/UsenetDesk.Core/Theming/BuiltInThemes.cs; the app loads these from the active theme JSON. */
+:root,
+[data-theme="dark"] {
+  --c-background: #14161A;
+  --c-surface: #1B1E24;
+  --c-surface-alt: #232730;
+  --c-text: #E6E8EC;
+  --c-text-muted: #9AA1AD;
+  --c-accent: #5B9DFF;
+  --c-accent-text: #0B1220;
+  --c-border: #343A46;
+  --c-success: #4CC38A;
+  --c-warning: #E5B14A;
+  --c-danger: #F0616D;
+  --c-selection: #2C4A7A;
+  --c-selection-text: #FFFFFF;
+  --c-link: #7DB4FF;
+  --c-scrim: rgb(0 0 0 / 0.55);
+}
+
+[data-theme="light"] {
+  --c-background: #F7F8FA;
+  --c-surface: #FFFFFF;
+  --c-surface-alt: #EEF0F4;
+  --c-text: #1B1E24;
+  --c-text-muted: #5C6470;
+  --c-accent: #1F6FEB;
+  --c-accent-text: #FFFFFF;
+  --c-border: #CDD2DB;
+  --c-success: #1A7F4B;
+  --c-warning: #9A6700;
+  --c-danger: #C62F3C;
+  --c-selection: #CFE0FF;
+  --c-selection-text: #0B1B3A;
+  --c-link: #0B57D0;
+  --c-scrim: rgb(20 24 32 / 0.45);
+}
+
+:root {
+  --font-ui: "Inter", "Noto Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --leading: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --focus-ring: 0 0 0 2px var(--c-background), 0 0 0 4px var(--c-accent);
+
+  --rail-width: 4.25rem;
+  --groups-width: 17rem;
+  --threads-width: 26rem;
+}

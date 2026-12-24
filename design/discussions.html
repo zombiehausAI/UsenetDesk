@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsenetDesk · Discussions (mockup)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="discussions.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L4 13l6 5v-3c6 0 9 1 10 5 0-6-3-10-10-10z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 5v6h-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 9a12 12 0 016-3M9 13a7 7 0 013-1M12 19.5v.01M19 9a12 12 0 00-3-2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M8 11h6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></symbol>
+</svg>
+
+<div class="mock" role="toolbar" aria-label="Mockup controls (not part of the app)">
+  <b>Mockup</b>
+  <span>State:</span>
+  <button data-set="normal" aria-pressed="true">Normal</button>
+  <button data-set="no-server" aria-pressed="false">First run (no server)</button>
+  <button data-set="no-groups" aria-pressed="false">No groups</button>
+  <button data-set="no-messages" aria-pressed="false">Empty group</button>
+  <button data-set="loading" aria-pressed="false">Loading</button>
+  <button data-set="offline" aria-pressed="false">Offline</button>
+  <button data-set="error" aria-pressed="false">Error</button>
+  <span>Overlay:</span>
+  <button data-open="compose">Reply</button>
+  <button data-open="preview">Preview</button>
+  <button data-open="viewer">Image viewer</button>
+  <span>Theme:</span>
+  <button id="theme">Toggle light/dark</button>
+</div>
+
+<div class="app">
+
+  <nav class="rail" aria-label="Sections">
+    <div class="logo" aria-hidden="true">U</div>
+    <button aria-current="page"><svg class="icon"><use href="#i-chat"/></svg>Discuss</button>
+    <button><svg class="icon"><use href="#i-box"/></svg>Binaries</button>
+    <button><svg class="icon"><use href="#i-search"/></svg>Search</button>
+    <button><svg class="icon"><use href="#i-queue"/></svg>Queue</button>
+    <div class="spacer"></div>
+    <div class="health" title="Servers: 2 of 2 connected"><span class="dot"></span>2 servers</div>
+    <button><svg class="icon"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+
+  <!-- Groups -->
+  <section class="pane" aria-label="Groups">
+    <header>
+      <h2>Groups</h2>
+      <button class="iconbtn" title="Fetch new messages (F5)"><svg class="icon"><use href="#i-refresh"/></svg></button>
+      <button class="iconbtn" title="Subscribe to a group"><svg class="icon"><use href="#i-plus"/></svg></button>
+    </header>
+
+    <div class="scroll" data-show="normal no-messages offline error">
+      <div class="group-label">Subscribed</div>
+      <div class="group unread" role="option" aria-selected="true"><span class="name">comp.lang.rust</span><span class="badge">12</span></div>
+      <div class="group unread" role="option" aria-selected="false"><span class="name">comp.os.linux.advocacy</span><span class="badge">3</span></div>
+      <div class="group" role="option" aria-selected="false"><span class="name">rec.photo.digital</span></div>
+      <div class="group unread" role="option" aria-selected="false"><span class="name">sci.astro.amateur</span><span class="badge">28</span></div>
+      <div class="group" role="option" aria-selected="false"><span class="name">alt.os.linux.suse</span></div>
+      <div class="group-label">Binaries groups</div>
+      <div class="group" role="option" aria-selected="false"><span class="name">alt.binaries.pictures.nature</span></div>
+    </div>
+
+    <div class="state" data-show="no-groups">
+      <div><div class="art"><svg class="icon" style="width:2rem;height:2rem"><use href="#i-inbox"/></svg></div>
+      <h3>No groups yet</h3>
+      <p>Subscribe to a newsgroup to start reading. You can browse the list your server offers or type a name.</p>
+      <button class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>Browse groups</button></div>
+    </div>
+
+    <div class="state" data-show="no-server">
+      <div><div class="art"><svg class="icon" style="width:2rem;height:2rem"><use href="#i-wifi-off"/></svg></div>
+      <h3>Add a news server</h3>
+      <p>UsenetDesk needs a server from your Usenet provider to read and post.</p></div>
+    </div>
+
+    <div data-show="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <!-- Threads -->
+  <section class="pane" aria-label="Threads">
+    <header>
+      <h2 data-show="normal offline error">comp.lang.rust</h2>
+      <h2 data-show="no-messages">rec.photo.digital</h2>
+      <h2 data-show="loading no-groups no-server">&nbsp;</h2>
+      <button class="iconbtn" title="New post (N)" data-open="compose"><svg class="icon"><use href="#i-pen"/></svg></button>
+    </header>
+
+    <div class="banner" data-show="offline"><svg class="icon"><use href="#i-wifi-off"/></svg><span class="grow">Can't reach <b>Newshosting</b>. Showing what is already stored on this computer.</span><button class="btn">Try again</button></div>
+    <div class="banner bad" data-show="error"><svg class="icon"><use href="#i-warn"/></svg><span class="grow">Newshosting refused the password. Check it in Settings, then try again.</span><button class="btn">Open settings</button></div>
+
+    <div class="search" data-show="normal offline error"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Search this group" aria-label="Search this group"></div>
+
+    <div class="scroll" data-show="normal offline error">
+      <div class="thread unread" aria-selected="true"><span class="mark"><span class="dot"></span></span><div><div class="subject">Async closures stabilised: what changes for library authors?</div><div class="who">Maya Okafor · 6 replies</div></div><div class="when">09:14</div></div>
+      <div class="thread reply unread" aria-selected="false"><span class="mark"><span class="dot"></span></span><div><div class="subject">Re: Async closures stabilised: what changes…</div><div class="who">Tom Brandt</div></div><div class="when">09:51</div></div>
+      <div class="thread reply deep" aria-selected="false"><span class="mark"></span><div><div class="subject">Re: Async closures stabilised: what changes…</div><div class="who">Maya Okafor</div></div><div class="when">10:02</div></div>
+      <div class="thread unread" aria-selected="false"><span class="mark"><span class="dot"></span></span><div><div class="subject">Screenshot of my borrow-checker error (help?)</div><div class="who"><span class="clip"><svg class="icon" style="width:1rem;height:1rem"><use href="#i-clip"/></svg></span> Jun Watanabe · 2 replies</div></div><div class="when">Yesterday</div></div>
+      <div class="thread" aria-selected="false"><span class="mark"></span><div><div class="subject">Cargo workspace layout for a daemon plus clients</div><div class="who">Ingrid Solheim · 9 replies</div></div><div class="when">Mon</div></div>
+      <div class="thread" aria-selected="false"><span class="mark"></span><div><div class="subject">FAQ: posting guidelines for comp.lang.rust</div><div class="who">Moderator · 0 replies</div></div><div class="when">12 Dec</div></div>
+    </div>
+
+    <div class="state" data-show="no-messages">
+      <div><div class="art"><svg class="icon" style="width:2rem;height:2rem"><use href="#i-inbox"/></svg></div>
+      <h3>Nothing stored for this group</h3>
+      <p>Messages older than your retention period (30 days) are not kept. Fetch to check for new ones.</p>
+      <button class="btn primary"><svg class="icon"><use href="#i-refresh"/></svg>Fetch messages</button></div>
+    </div>
+
+    <div data-show="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <!-- Reader -->
+  <section class="pane reader-pane" style="border-right:0" aria-label="Message">
+    <header>
+      <h2 data-show="normal offline error">Async closures stabilised: what changes for library authors?</h2>
+      <h2 data-show="loading no-groups no-server no-messages">&nbsp;</h2>
+      <div class="toolbar" data-show="normal offline error">
+        <button class="btn" data-open="compose"><svg class="icon"><use href="#i-reply"/></svg>Reply</button>
+      </div>
+    </header>
+
+    <div class="reader" data-show="normal offline error">
+      <article class="message">
+        <h1>Async closures stabilised: what changes for library authors?</h1>
+        <dl class="headers">
+          <dt>From</dt><dd>Maya Okafor</dd>
+          <dt>Date</dt><dd>Tuesday 22 December 2026, 09:14</dd>
+          <dt>Newsgroups</dt><dd>comp.lang.rust</dd>
+        </dl>
+        <div class="body">Now that async closures are stable, I'd like to hear how people plan to change their public APIs.
+
+<span class="quote">&gt; Jun wrote:
+&gt; Until now I wrapped everything in Box&lt;dyn Future&gt;. I assume that can go away.</span>
+Mostly, yes. The main thing to watch is the lending case: a closure that returns a future borrowing from its own captures now works, which was impossible with the old bounds.
+
+My plan:
+  1. Accept <b>impl AsyncFn</b> instead of a pair of generics.
+  2. Keep the old signature behind a deprecation for one release.
+  3. Add a test that fails to compile if the lending case regresses.
+
+Notes are at <a href="#">https://example.invalid/notes/async-closures</a> (opens in your browser only when you click it).
+
+--
+Maya</div>
+
+        <div class="attachments" aria-label="Attachments">
+          <button class="thumb" data-open="viewer">
+            <svg class="pic" viewBox="0 0 220 120" role="img" aria-label="Photo: mountain lake at dusk"><rect width="220" height="120" fill="var(--c-surface-alt)"/><path d="M0 85 L50 40 L85 70 L130 25 L220 90 V120 H0Z" fill="var(--c-selection)"/><circle cx="170" cy="30" r="12" fill="var(--c-warning)"/></svg>
+            <div class="cap"><span>lake-dusk.jpg</span><span>1.8 MB</span></div>
+          </button>
+          <button class="thumb" data-open="viewer">
+            <svg class="pic" viewBox="0 0 220 120" role="img" aria-label="Photo: forest path"><rect width="220" height="120" fill="var(--c-surface-alt)"/><path d="M0 120 L90 50 L130 50 L220 120Z" fill="var(--c-success)" opacity="0.6"/><rect x="30" y="20" width="14" height="70" fill="var(--c-border)"/><rect x="170" y="10" width="14" height="80" fill="var(--c-border)"/></svg>
+            <div class="cap"><span>forest-path.png</span><span>940 KB</span></div>
+          </button>
+          <div class="thumb">
+            <svg class="pic" viewBox="0 0 220 120" role="img" aria-label="Assembling a picture split over several messages"><rect width="220" height="120" fill="var(--c-surface-alt)"/><svg x="90" y="35" width="40" height="40" class="icon" viewBox="0 0 24 24" style="color:var(--c-text-muted)"><use href="#i-image"/></svg></svg>
+            <div class="progress"><i></i></div>
+            <div class="cap"><span>storm-front.jpg</span><span>Assembling 5 of 8 parts…</span></div>
+          </div>
+          <div class="thumb hidden"><svg class="icon" style="width:1.75rem;height:1.75rem"><use href="#i-image"/></svg><span>Image hidden</span><button class="btn">Show image</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="state" data-show="no-groups no-messages loading no-server">
+      <div><div class="art"><svg class="icon" style="width:2rem;height:2rem"><use href="#i-chat"/></svg></div>
+      <h3 data-show="no-groups no-messages loading">Select a message to read it</h3>
+      <h3 data-show="no-server">Let's get you connected</h3>
+      <p data-show="no-groups no-messages loading">Replies are shown under the message they answer. Press N for a new post.</p>
+      <div data-show="no-server" style="text-align:left;display:grid;gap:var(--space-3);width:22rem">
+        <div class="field"><label>Name</label><input value="My provider"></div>
+        <div class="field"><label>Server</label><input placeholder="news.example.com"></div>
+        <div class="field"><label>Username</label><input></div>
+        <div class="field"><label>Password</label><input type="password"></div>
+        <div style="display:flex;gap:var(--space-2);justify-content:flex-end"><button class="btn">Skip for now</button><button class="btn">Test connection</button><button class="btn primary">Save</button></div>
+      </div></div>
+    </div>
+  </section>
+</div>
+
+<!-- Compose -->
+<div class="scrim" id="compose" role="dialog" aria-modal="true" aria-label="Reply">
+  <div class="sheet">
+    <header><h2>Reply</h2><button class="iconbtn" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="content">
+      <div class="field"><label>From</label><select><option>Me · me@example.invalid</option><option>Work · me@work.example.invalid</option></select></div>
+      <div class="field"><label>Post through</label><select><option>Newshosting (posting allowed)</option><option disabled>Backup block (fill only)</option></select></div>
+      <div class="field"><label>Newsgroups</label><input value="comp.lang.rust"></div>
+      <div class="field"><label>Subject</label><input value="Re: Async closures stabilised: what changes for library authors?"></div>
+      <div class="field"><label>Message</label><textarea>Maya Okafor wrote:
+&gt; Now that async closures are stable, I'd like to hear how
+&gt; people plan to change their public APIs.
+
+</textarea></div>
+    </div>
+    <footer><span class="autosave">Draft saved a moment ago</span><button class="btn" data-close>Save draft &amp; close</button><button class="btn primary" data-open="preview">Preview</button></footer>
+  </div>
+</div>
+
+<!-- Preview -->
+<div class="scrim" id="preview" role="dialog" aria-modal="true" aria-label="Preview before posting">
+  <div class="sheet">
+    <header><h2>Check before posting</h2><button class="iconbtn" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="content">
+      <div class="checks">
+        <div class="ok">✓ Posting through Newshosting</div>
+        <div class="ok">✓ Sent to one group: comp.lang.rust</div>
+        <div class="warn">⚠ Your reply quotes more than you wrote. Consider trimming the quoted text.</div>
+      </div>
+      <pre class="muted" style="margin:0;font-family:var(--font-mono);font-size:var(--text-sm);white-space:pre-wrap;background:var(--c-background);border:1px solid var(--c-border);border-radius:var(--radius-md);padding:var(--space-3)">From: Me &lt;me@example.invalid&gt;
+Newsgroups: comp.lang.rust
+Subject: Re: Async closures stabilised: what changes for library authors?
+References: &lt;4f1c@example.invalid&gt;
+
+Maya Okafor wrote:
+&gt; Now that async closures are stable…</pre>
+    </div>
+    <footer><span class="autosave">Nothing is sent until you press Post.</span><button class="btn" data-open="compose">Back to editing</button><button class="btn primary">Post</button></footer>
+  </div>
+</div>
+
+<!-- Image viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="bar">
+    <span class="title">lake-dusk.jpg</span>
+    <button class="iconbtn" aria-label="Zoom out"><svg class="icon"><use href="#i-zoom-out"/></svg></button>
+    <span class="muted">Fit</span>
+    <button class="iconbtn" aria-label="Zoom in"><svg class="icon"><use href="#i-zoom-in"/></svg></button>
+    <button class="iconbtn" aria-label="Fit to window"><svg class="icon"><use href="#i-fit"/></svg></button>
+    <button class="iconbtn" aria-label="Rotate"><svg class="icon"><use href="#i-rotate"/></svg></button>
+    <button class="btn"><svg class="icon"><use href="#i-save"/></svg>Save…</button>
+    <button class="iconbtn" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="stage">
+    <button class="iconbtn nav prev" aria-label="Previous image"><svg class="icon"><use href="#i-left"/></svg></button>
+    <svg class="big" viewBox="0 0 640 400" width="640" role="img" aria-label="Photo: mountain lake at dusk"><rect width="640" height="400" fill="var(--c-surface-alt)"/><path d="M0 280 L150 130 L250 220 L380 80 L640 290 V400 H0Z" fill="var(--c-selection)"/><circle cx="500" cy="95" r="34" fill="var(--c-warning)"/><rect y="320" width="640" height="80" fill="var(--c-accent)" opacity="0.35"/></svg>
+    <button class="iconbtn nav next" aria-label="Next image"><svg class="icon"><use href="#i-right"/></svg></button>
+  </div>
+  <div class="foot"><span>1 of 3 in this thread</span><span>2048 × 1280</span><span>1.8 MB</span><span>Esc to close · ← → to browse · + − to zoom</span></div>
+</div>
+
+<script>
+  const body = document.body;
+  const apply = (state) => {
+    body.dataset.state = state;
+    document.querySelectorAll("[data-show]").forEach((el) => { el.hidden = !el.dataset.show.split(" ").includes(state); });
+    document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === state)));
+  };
+  const closeAll = () => document.querySelectorAll(".scrim.open, .viewer.open").forEach((el) => el.classList.remove("open"));
+  document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.set)));
+  document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { closeAll(); document.getElementById(b.dataset.open).classList.add("open"); }));
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeAll));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAll(); } });
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+  apply(new URLSearchParams(location.search).get("state") || "normal");
+  const overlay = new URLSearchParams(location.search).get("open");
+  if (overlay) { document.getElementById(overlay).classList.add("open"); }
+</script>
+</body>
+</html>
