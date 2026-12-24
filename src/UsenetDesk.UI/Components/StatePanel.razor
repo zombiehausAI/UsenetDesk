@@ -1,0 +1,16 @@
+<div class="state @(IsError ? "error" : null)">
+    <div>
+        <div class="art"><Icon Name="@Icon" Rem="2" /></div>
+        <h3>@Title</h3>
+        <p>@Text</p>
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = "i-inbox";
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Text { get; set; } = string.Empty;
+    [Parameter] public bool IsError { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

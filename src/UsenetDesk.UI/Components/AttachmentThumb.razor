@@ -1,0 +1,69 @@
+@inject ImageCache Cache
+@inject UsenetDesk.Client.IDeskBackend Backend
+
+@if (!Attachment.IsImage) {
+    <div class="thumb hidden" title="@Attachment.ContentType">
+        <Icon Name="i-clip" Rem="1.75" />
+        <span>@Name</span>
+        <span class="muted">Not a picture. Files like this belong in the Binaries section.</span>
+    </div>
+} else if (!shown) {
+    <div class="thumb hidden">
+        <Icon Name="i-image" Rem="1.75" />
+        <span>Picture hidden</span>
+        <button class="btn" @onclick="Show">Show picture</button>
+        <span class="muted">@Name · @Size</span>
+    </div>
+} else if (load == ImageLoad.Ready) {
+    <button class="thumb" @onclick="() => OnOpen.InvokeAsync(Attachment.Index)" aria-label="Open @Name">
+        <img class="pic" src="@ImageCache.UrlFor(ArticleId, Attachment.Index)" alt="@Name" />
+        <div class="cap"><span>@Name</span><span>@Size</span></div>
+    </button>
+} else if (load is null) {
+    <div class="thumb hidden" aria-busy="true"><Icon Name="i-image" Rem="1.75" /><span>Loading…</span><span class="muted">@Name</span></div>
+} else {
+    <div class="thumb hidden">
+        <Icon Name="i-warn" Rem="1.75" />
+        <span>@(load == ImageLoad.TooLarge ? "Too large to preview" : "Could not load")</span>
+        <button class="btn" @onclick="() => OnOpen.InvokeAsync(Attachment.Index)">Open anyway</button>
+        <span class="muted">@Name · @Size</span>
+    </div>
+}
+
+@code {
+    private bool shown;
+    private ImageLoad? load;
+    private (Guid, int)? loadedKey;
+
+    [Parameter, EditorRequired] public Guid ArticleId { get; set; }
+    [Parameter, EditorRequired] public AttachmentDto Attachment { get; set; } = default!;
+    [Parameter] public bool HiddenByDefault { get; set; }
+    [Parameter] public EventCallback<int> OnOpen { get; set; }
+
+    private string Name => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(Attachment.FileName);
+
+    private string Size => Attachment.Size >= 1_048_576 ? $"{Attachment.Size / 1_048_576.0:0.#} MB" : $"{Math.Max(1, Attachment.Size / 1024)} KB";
+
+    protected override async Task OnParametersSetAsync() {
+        if (loadedKey == (ArticleId, Attachment.Index)) {
+            return;
+        }
+
+        loadedKey = (ArticleId, Attachment.Index);
+        shown = !HiddenByDefault;
+        load = null;
+        if (shown && Attachment.IsImage) {
+            await LoadAsync();
+        }
+    }
+
+    private async Task Show() {
+        shown = true;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync() {
+        load = null;
+        load = await Cache.EnsureAsync(Backend, ArticleId, Attachment.Index, Attachment.Size);
+    }
+}

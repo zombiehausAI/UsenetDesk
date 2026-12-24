@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nothing remote is ever loaded: scripts and styles come from the app itself, images only from the app's own scheme. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' app: ; img-src 'self' app: usenetdesk: ; style-src 'self' app: 'unsafe-inline'; connect-src 'self' app: ; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>UsenetDesk</title>
+  <base href="/">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="_framework/blazor.webview.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+@inherits WatchingComponent
+@inject DiscussionsViewModel Model
+@inject ComposeViewModel Compose
+
+<section class="pane" aria-label="Threads">
+    <header>
+        <h2>@(Model.SelectedGroup?.Name ?? "\u00a0")</h2>
+        <button class="iconbtn" title="New post (N)" aria-label="New post" disabled="@(Model.SelectedGroup is null)" @onclick="NewPost"><Icon Name="i-pen" /></button>
+    </header>
+
+    @if (Model.Notice.Length > 0) {
+        <Banner Text="@Model.Notice" Offline="Model.NoticeIsOffline" Good="Model.NoticeIsGood" IsBad="!Model.NoticeIsOffline && !Model.NoticeIsGood">
+            <button class="btn" @onclick="Model.DismissNotice">Dismiss</button>
+        </Banner>
+    }
+
+    @if (Model.SelectedGroup is null) {
+        @if (Model.State == LoadState.Ready && Model.Groups.Count > 0) {
+            <StatePanel Icon="i-chat" Title="Choose a group" Text="Pick a group on the left to see its conversations." />
+        }
+    } else if (Model.LoadingThreads) {
+        <div aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    } else if (Model.Rows.Count == 0) {
+        <StatePanel Icon="i-inbox" Title="Nothing stored for this group" Text="Older messages than your retention period are not kept. Fetch to check for new ones.">
+            <button class="btn primary" disabled="@Model.Busy" @onclick="Model.FetchAsync"><Icon Name="i-refresh" />@(Model.Busy ? "Fetching…" : "Fetch messages")</button>
+        </StatePanel>
+    } else {
+        <label class="search"><Icon Name="i-search" Rem="1" /><input @bind="filter" @bind:event="oninput" placeholder="Search this group" aria-label="Search this group" /></label>
+        <div class="scroll" role="listbox" aria-label="Conversations">
+            <Virtualize Items="Visible" ItemSize="56" Context="row">
+                <div class="thread @(row.Node.IsRead ? null : "unread") @(row.Depth > 0 ? "reply" : null) @(row.Depth > 1 ? "deep" : null)" role="option" tabindex="0"
+                     aria-selected="@(row.Node.ArticleId == Model.SelectedArticleId)" @onclick="() => Open(row)" @onkeydown="e => Key(e, row)">
+                    <span class="mark">@if (!row.Node.IsRead) { <span class="dot" aria-label="Unread"></span> }</span>
+                    <div>
+                        <div class="subject">@Clean(row.Node.Subject)</div>
+                        <div class="who">@Clean(row.Node.From)@(row.Depth == 0 && row.Node.Count > 1 ? $" · {row.Node.Count - 1} {(row.Node.Count == 2 ? "reply" : "replies")}" : null)</div>
+                    </div>
+                    <div class="when">@When(row.Node.Date)</div>
+                </div>
+            </Virtualize>
+        </div>
+    }
+</section>
+
+@code {
+    private string filter = string.Empty;
+
+    protected override void OnInitialized() {
+        Watch(Model);
+        Watch(Compose);
+    }
+
+    private ICollection<ThreadRow> Visible => filter.Trim().Length == 0
+        ? Model.Rows.ToList()
+        : Model.Rows.Where(r => Clean(r.Node.Subject).Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase) || Clean(r.Node.From).Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+
+    private static string Clean(string text) => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(text);
+
+    private static string When(DateTimeOffset date) {
+        var local = date.LocalDateTime;
+        var days = (DateTime.Now.Date - local.Date).Days;
+        return days == 0 ? local.ToString("HH:mm", System.Globalization.CultureInfo.CurrentCulture)
+            : days == 1 ? "Yesterday"
+            : days < 7 ? local.ToString("ddd", System.Globalization.CultureInfo.CurrentCulture)
+            : local.ToString("d MMM", System.Globalization.CultureInfo.CurrentCulture);
+    }
+
+    private Task Open(ThreadRow row) => row.Node.ArticleId is { } id ? Model.SelectArticleAsync(id) : Task.CompletedTask;
+
+    private Task Key(KeyboardEventArgs e, ThreadRow row) => e.Key is "Enter" or " " ? Open(row) : Task.CompletedTask;
+
+    private Task NewPost() => Model.SelectedGroup is { } group ? Compose.StartNewAsync(group.Id) : Task.CompletedTask;
+}

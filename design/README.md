@@ -6,6 +6,6 @@ A screen is built only after its mockup is approved (see `CLAUDE.md`, rule 31).
 
 | Screen | File | Status |
 |---|---|---|
-| Discussions (groups, threads, message, compose, preview, image viewer) | `discussions.html` | awaiting approval |
+| Discussions (groups, threads, message, compose, preview, image viewer) | `discussions.html` | approved, built |
 
 States shown: normal, first run (no server), no groups, empty group, loading, offline, error, compose, preview, image viewer, light and dark. Deep-link a state with `discussions.html?state=offline` or an overlay with `?open=viewer`.

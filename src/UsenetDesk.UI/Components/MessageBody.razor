@@ -1,0 +1,10 @@
+@* Lines are written without spaces between the tags on purpose: the text keeps its own spacing (white-space: pre-wrap), so stray whitespace would show. *@
+<div class="body" role="document">@foreach (var line in Lines){<div class="line @(line.IsQuote ? "quote" : null)">@foreach (var piece in line.Pieces){if (piece.Url is { } url){<a href="#" title="Opens in your browser" @onclick="() => OpenLink(url)" @onclick:preventDefault>@piece.Text</a>}else{<span>@piece.Text</span>}}</div>}</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+
+    private IReadOnlyList<BodyLine> Lines => MessageFormatter.Format(Text);
+
+    private static void OpenLink(string url) => UsenetDesk.UI.Hosting.ExternalOpener.OpenLink(url);
+}

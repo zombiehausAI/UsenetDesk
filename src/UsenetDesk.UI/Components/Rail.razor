@@ -1,0 +1,12 @@
+<nav class="rail" aria-label="Sections">
+    <div class="logo" aria-hidden="true">U</div>
+    <button aria-current="page"><Icon Name="i-chat" />Discuss</button>
+    <div class="spacer"></div>
+    <div class="health" title="@HealthTitle"><span class="dot @(ServerCount == 0 ? "warn" : null)"></span>@ServerCount @(ServerCount == 1 ? "server" : "servers")</div>
+</nav>
+
+@code {
+    [Parameter] public int ServerCount { get; set; }
+
+    private string HealthTitle => ServerCount == 0 ? "No news server is set up yet" : $"{ServerCount} news server(s) set up";
+}

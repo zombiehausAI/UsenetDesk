@@ -1,0 +1,5 @@
+@inject UsenetDesk.UI.Theming.ThemeProvider Theme
+
+@* The CSS is generated from theme colours that were checked as #rrggbb values, never from message text, so it is safe to emit as-is. *@
+<style>@((MarkupString)Theme.Css)</style>
+<DiscussionsPage />

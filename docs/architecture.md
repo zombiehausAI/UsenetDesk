@@ -31,7 +31,7 @@ Downloads   -> Core, Nntp
 Updates     -> Core
 Daemon      -> Core, Security, Data, Data.Sqlite, Nntp, Newznab, Downloads, Updates
 Client      -> Core
-UI, Tui, Tray -> Client, Core
+UI, Tui, Tray -> Client, Core (UI also uses the PhotinoX.Blazor package)
 ```
 
 `UI`, `Tui` and `Tray` never reference `Data`, `Nntp`, `Newznab` or `Downloads`.

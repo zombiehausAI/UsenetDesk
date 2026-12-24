@@ -1,0 +1,12 @@
+<svg class="icon" style="@Style" aria-hidden="true"><use href="icons.svg#@Name" /></svg>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>Size in rem; 1.25 when not set.</summary>
+    [Parameter]
+    public double? Rem { get; set; }
+
+    private string? Style => Rem is { } rem ? FormattableString.Invariant($"width:{rem}rem;height:{rem}rem") : null;
+}

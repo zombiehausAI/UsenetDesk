@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>UsenetDesk.UI</RootNamespace>
+    <AssemblyName>usenetdesk</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PhotinoX.Blazor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsenetDesk.Core\UsenetDesk.Core.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Client\UsenetDesk.Client.csproj" />
+  </ItemGroup>
+
+</Project>

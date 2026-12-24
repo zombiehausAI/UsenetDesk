@@ -7,6 +7,7 @@
 - Parsers (NNTP responses, yEnc, JWZ threading, Newznab, NZB, subject parsing) use fixture files in each test project.
 - NNTP behaviour is tested against an in-process fake NNTP server.
 - Every setting has a configuration export/import round-trip test.
+- `UsenetDesk.UI.Tests` covers the window's view models, message formatting and picture cache against the fake backend. Real rendering is checked by hand (below) or by running the window under Xvfb.
 - `UsenetDesk.Architecture.Tests` enforces the project dependency graph.
 
 ## Manual WebKitGTK checklist
@@ -20,6 +21,16 @@ Run per screen, inside the real Photino window (not a desktop browser):
 - [ ] Text size setting scales the layout without clipping
 - [ ] Large lists scroll smoothly (virtualized)
 - [ ] No console errors
+
+### Discussions screen
+
+- [ ] First run (no server): the form shows in the reading pane; Test connection and Save work; Skip for now leaves a usable screen
+- [ ] Background service stopped: "Can't reach" state with Try again, which restarts it
+- [ ] Group, thread and message panes: unread dots, indented replies, filter box, quoted lines, links open only after a click
+- [ ] Pictures: hidden by default only in binary groups; click to show; the viewer opens, zooms, rotates, steps with the arrow keys, saves
+- [ ] Reply (R) and new post (N): draft saves by itself, preview lists the checks, Post is disabled while an error check stands
+- [ ] F5 fetches new headers; Esc closes the viewer or the compose sheet
+- [ ] No identity yet: the compose sheet asks for one, then continues to the editor
 
 ## Manual terminal checklist
 

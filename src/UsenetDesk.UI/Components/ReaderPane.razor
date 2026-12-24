@@ -1,0 +1,59 @@
+@inherits WatchingComponent
+@inject DiscussionsViewModel Model
+@inject ComposeViewModel Compose
+@inject ImageViewerViewModel Viewer
+
+<section class="pane reader-pane" style="border-right:0" aria-label="Message">
+    <header>
+        <h2>@(Model.Article is { } a ? Clean(a.Subject) : "\u00a0")</h2>
+        @if (Model.Article is not null) {
+            <div class="toolbar"><button class="btn" @onclick="Reply"><Icon Name="i-reply" />Reply</button></div>
+        }
+    </header>
+
+    @if (Model.State == LoadState.NoServer) {
+        <FirstRunForm />
+    } else if (Model.State == LoadState.Offline) {
+        <StatePanel Icon="i-wifi-off" Title="Can't reach UsenetDesk's background service" Text="@Model.Message">
+            <button class="btn primary" @onclick="Model.InitializeAsync"><Icon Name="i-refresh" />Try again</button>
+        </StatePanel>
+    } else if (Model.State == LoadState.Error) {
+        <StatePanel Icon="i-warn" IsError="true" Title="Something went wrong" Text="@Model.Message">
+            <button class="btn primary" @onclick="Model.InitializeAsync"><Icon Name="i-refresh" />Try again</button>
+        </StatePanel>
+    } else if (Model.SelectedArticleId is not null && Model.Article is null) {
+        <div aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    } else if (Model.Article is { } article) {
+        <div class="reader">
+            <article class="message">
+                <h1>@Clean(article.Subject)</h1>
+                <dl class="headers">
+                    <dt>From</dt><dd>@Clean(article.From)</dd>
+                    <dt>Date</dt><dd>@article.Date.LocalDateTime.ToString("f", System.Globalization.CultureInfo.CurrentCulture)</dd>
+                    <dt>Newsgroups</dt><dd>@Clean(article.Newsgroups)</dd>
+                </dl>
+                <MessageBody Text="@article.Body" />
+                @if (article.Attachments.Count > 0) {
+                    <div class="attachments" aria-label="Attachments">
+                        @foreach (var attachment in article.Attachments) {
+                            <AttachmentThumb @key="(article.Id, attachment.Index)" ArticleId="article.Id" Attachment="attachment" HiddenByDefault="Model.HideImagesByDefault"
+                                             OnOpen="index => Viewer.OpenAsync(article.Id, article.Attachments, index)" />
+                        }
+                    </div>
+                }
+            </article>
+        </div>
+    } else {
+        <StatePanel Icon="i-chat" Title="Select a message to read it" Text="Replies are shown under the message they answer. Press N for a new post." />
+    }
+</section>
+
+@code {
+    protected override void OnInitialized() {
+        Watch(Model);
+    }
+
+    private static string Clean(string text) => UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(text);
+
+    private Task Reply() => Model.Article is { } a ? Compose.StartReplyAsync(a.Id) : Task.CompletedTask;
+}

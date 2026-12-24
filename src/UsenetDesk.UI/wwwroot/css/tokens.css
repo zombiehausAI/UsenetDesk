@@ -1,0 +1,33 @@
+/* Static design tokens. Colours are injected from the active theme (see Theming/ThemeCss.cs). */
+:root {
+  --font-ui: "Inter", "Noto Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --leading: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --focus-ring: 0 0 0 2px var(--c-background), 0 0 0 4px var(--c-accent);
+
+  --rail-width: 4.25rem;
+  --groups-width: 17rem;
+  --threads-width: 26rem;
+}

@@ -1,0 +1,37 @@
+@inherits WatchingComponent
+@inject ServerSetupViewModel Form
+@inject DiscussionsViewModel Model
+
+<div class="state">
+    <div>
+        <div class="art"><Icon Name="i-wifi-off" Rem="2" /></div>
+        <h3>Let's get you connected</h3>
+        <p>Enter the details your Usenet provider gave you. Nothing is saved until the connection works.</p>
+        <form style="text-align:left;display:grid;gap:var(--space-3);width:24rem;margin:0 auto" @onsubmit="Save">
+            <div class="field"><label for="srv-name">Name</label><input id="srv-name" @bind="Form.Name" /></div>
+            <div class="field"><label for="srv-host">Server</label><input id="srv-host" @bind="Form.Host" placeholder="news.example.com" /></div>
+            <div class="field"><label for="srv-user">Username</label><input id="srv-user" @bind="Form.Username" autocomplete="off" /></div>
+            <div class="field"><label for="srv-pass">Password</label><input id="srv-pass" type="password" @bind="Form.Password" autocomplete="off" /></div>
+            @if (Form.Result.Length > 0) {
+                <div class="@(Form.ResultIsGood ? "ok" : "warn")" role="status" style="font-size:var(--text-sm);color:@(Form.ResultIsGood ? "var(--c-success)" : "var(--c-danger)")">@Form.Result</div>
+            }
+            <div style="display:flex;gap:var(--space-2);justify-content:flex-end">
+                <button type="button" class="btn" @onclick="Model.SkipSetup">Skip for now</button>
+                <button type="button" class="btn" disabled="@Form.Busy" @onclick="Form.TestAsync">Test connection</button>
+                <button type="submit" class="btn primary" disabled="@Form.Busy">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized() {
+        Watch(Form);
+    }
+
+    private async Task Save() {
+        if (await Form.SaveAsync()) {
+            await Model.InitializeAsync();
+        }
+    }
+}

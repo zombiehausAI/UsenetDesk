@@ -6,6 +6,7 @@
     <Project Path="src/UsenetDesk.Downloads/UsenetDesk.Downloads.csproj" />
     <Project Path="src/UsenetDesk.Newznab/UsenetDesk.Newznab.csproj" />
     <Project Path="src/UsenetDesk.Tui/UsenetDesk.Tui.csproj" />
+    <Project Path="src/UsenetDesk.UI/UsenetDesk.UI.csproj" />
     <Project Path="src/UsenetDesk.Data/UsenetDesk.Data.csproj" />
     <Project Path="src/UsenetDesk.Data.Sqlite/UsenetDesk.Data.Sqlite.csproj" />
     <Project Path="src/UsenetDesk.Nntp/UsenetDesk.Nntp.csproj" />
@@ -22,5 +23,6 @@
     <Project Path="tests/UsenetDesk.Security.Tests/UsenetDesk.Security.Tests.csproj" />
     <Project Path="tests/UsenetDesk.TestSupport/UsenetDesk.TestSupport.csproj" />
     <Project Path="tests/UsenetDesk.Tui.Tests/UsenetDesk.Tui.Tests.csproj" />
+    <Project Path="tests/UsenetDesk.UI.Tests/UsenetDesk.UI.Tests.csproj" />
   </Folder>
 </Solution>

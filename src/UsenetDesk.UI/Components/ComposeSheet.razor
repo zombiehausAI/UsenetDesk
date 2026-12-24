@@ -1,0 +1,80 @@
+@inherits WatchingComponent
+@inject ComposeViewModel Model
+@inject DiscussionsViewModel Discussions
+
+@if (Model.Step != ComposeStep.Closed) {
+    <div class="scrim open" role="dialog" aria-modal="true" aria-label="@Model.Heading" @onkeydown="OnKey">
+        <div class="sheet">
+            @if (Model.Step == ComposeStep.NeedsIdentity) {
+                <header><h2>Who are you when you post?</h2><button class="iconbtn" aria-label="Close" @onclick="Model.CloseAsync"><Icon Name="i-close" /></button></header>
+                <div class="content">
+                    <p class="muted" style="margin:0">Posts to Usenet are public. Use a name and an address you are happy to share, or a made-up one such as you@example.invalid.</p>
+                    <div class="field"><label for="id-name">Name</label><input id="id-name" @bind="identityName" /></div>
+                    <div class="field"><label for="id-mail">Email</label><input id="id-mail" @bind="identityMail" /></div>
+                    @if (Model.Error.Length > 0) { <div role="alert" style="color:var(--c-danger)">@Model.Error</div> }
+                </div>
+                <footer><button class="btn" @onclick="Model.CloseAsync">Cancel</button><button class="btn primary" disabled="@Model.Busy" @onclick="SaveIdentity">Save and continue</button></footer>
+            } else if (Model.Step == ComposeStep.Editing) {
+                <header><h2>@Model.Heading</h2><button class="iconbtn" aria-label="Close" @onclick="Model.CloseAsync"><Icon Name="i-close" /></button></header>
+                <div class="content">
+                    <div class="field"><label for="c-from">From</label>
+                        <select id="c-from" @bind="Model.IdentityId" @bind:after="Model.Edited">
+                            @foreach (var identity in Model.Identities) { <option value="@identity.Id">@identity.DisplayName · @identity.Email</option> }
+                        </select></div>
+                    <div class="field"><label for="c-via">Post through</label>
+                        <select id="c-via" @bind="Model.ServerId" @bind:after="Model.Edited">
+                            <option value="">Automatic (best server that allows posting)</option>
+                            @foreach (var server in Model.PostingServers) { <option value="@server.Id">@server.Name</option> }
+                        </select></div>
+                    <div class="field"><label for="c-groups">Newsgroups</label><input id="c-groups" @bind="Model.Newsgroups" @bind:event="oninput" @bind:after="Model.Edited" /></div>
+                    <div class="field"><label for="c-subject">Subject</label><input id="c-subject" @bind="Model.Subject" @bind:event="oninput" @bind:after="Model.Edited" /></div>
+                    <div class="field"><label for="c-body">Message</label><textarea id="c-body" @bind="Model.Body" @bind:event="oninput" @bind:after="Model.Edited"></textarea></div>
+                    @if (Model.Error.Length > 0) { <div role="alert" style="color:var(--c-danger)">@Model.Error</div> }
+                </div>
+                <footer>
+                    <span class="autosave">@Model.Status</span>
+                    <button class="btn" @onclick="Model.CloseAsync">Save draft &amp; close</button>
+                    <button class="btn primary" disabled="@Model.Busy" @onclick="Model.ShowPreviewAsync">Preview</button>
+                </footer>
+            } else if (Model.Preview is { } preview) {
+                <header><h2>Check before posting</h2><button class="iconbtn" aria-label="Close" @onclick="Model.CloseAsync"><Icon Name="i-close" /></button></header>
+                <div class="content">
+                    <div class="checks" role="list">
+                        <div class="@(preview.ServerName.Length > 0 ? "ok" : "warn")">@(preview.ServerName.Length > 0 ? $"✓ Posting through {preview.ServerName}" : "⚠ No server is available for posting")</div>
+                        @foreach (var check in preview.Checks) {
+                            <div class="@(check.Severity == PostSeverity.Error ? "warn" : "warn")" style="@(check.Severity == PostSeverity.Error ? "color:var(--c-danger)" : null)">@(check.Severity == PostSeverity.Error ? "✕ " : "⚠ ")@check.Message</div>
+                        }
+                    </div>
+                    <pre class="article">@preview.ArticleText</pre>
+                    @if (Model.Error.Length > 0) { <div role="alert" style="color:var(--c-danger)">@Model.Error Your draft is kept.</div> }
+                </div>
+                <footer>
+                    <span class="autosave">Nothing is sent until you press Post.</span>
+                    <button class="btn" @onclick="Model.BackToEditing">Back to editing</button>
+                    <button class="btn primary" disabled="@(Model.Busy || !preview.CanSend)" @onclick="Send">@(Model.Busy ? "Posting…" : "Post")</button>
+                </footer>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private string identityName = string.Empty;
+    private string identityMail = string.Empty;
+
+    protected override void OnInitialized() {
+        Watch(Model);
+    }
+
+    private async Task SaveIdentity() {
+        await Model.SaveIdentityAsync(identityName, identityMail);
+    }
+
+    private async Task Send() {
+        if (await Model.SendAsync()) {
+            Discussions.ShowResult(Model.LastResult);
+        }
+    }
+
+    private Task OnKey(KeyboardEventArgs e) => e.Key == "Escape" ? Model.CloseAsync() : Task.CompletedTask;
+}

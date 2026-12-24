@@ -1,0 +1,77 @@
+@inherits WatchingComponent
+@inject DiscussionsViewModel Model
+
+<section class="pane" aria-label="Groups">
+    <header>
+        <h2>Groups</h2>
+        <button class="iconbtn" title="Fetch new messages (F5)" aria-label="Fetch new messages" disabled="@(Model.SelectedGroup is null || Model.Busy)" @onclick="Model.FetchAsync"><Icon Name="i-refresh" /></button>
+        <button class="iconbtn" title="Subscribe to a group" aria-label="Subscribe to a group" @onclick="() => subscribing = !subscribing"><Icon Name="i-plus" /></button>
+    </header>
+
+    @if (subscribing) {
+        <div class="search" style="margin-bottom:0">
+            <input @bind="newGroup" @bind:event="oninput" @onkeydown="OnKey" placeholder="Group name, e.g. comp.lang.rust" aria-label="Group name" autofocus />
+        </div>
+    }
+
+    @if (Model.State == LoadState.Loading) {
+        <div aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    } else if (Model.State == LoadState.NoServer) {
+        <StatePanel Icon="i-wifi-off" Title="Add a news server" Text="UsenetDesk needs a server from your Usenet provider to read and post." />
+    } else if (Model.ServerCount == 0) {
+        <StatePanel Icon="i-wifi-off" Title="No news server yet" Text="Add the details from your Usenet provider to start reading.">
+            <button class="btn primary" @onclick="Model.ShowSetup">Add a news server</button>
+        </StatePanel>
+    } else if (Model.Groups.Count == 0) {
+        <StatePanel Icon="i-inbox" Title="No groups yet" Text="Subscribe to a newsgroup to start reading. Type its name, for example comp.lang.rust.">
+            <button class="btn primary" @onclick="() => subscribing = true"><Icon Name="i-plus" />Subscribe to a group</button>
+        </StatePanel>
+    } else {
+        <div class="scroll" role="listbox" aria-label="Subscribed groups">
+            @foreach (var section in Sections()) {
+                <div class="group-label">@section.Label</div>
+                @foreach (var group in section.Groups) {
+                    <div class="group @(group.Unread > 0 ? "unread" : null)" role="option" tabindex="0" aria-selected="@(Model.SelectedGroup?.Id == group.Id)"
+                         @onclick="() => Model.SelectGroupAsync(group.Id)" @onkeydown="e => KeySelect(e, group.Id)">
+                        <span class="name">@group.Name</span>
+                        @if (group.Unread > 0) {
+                            <span class="badge" aria-label="@group.Unread unread">@group.Unread</span>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private bool subscribing;
+    private string newGroup = string.Empty;
+
+    protected override void OnInitialized() {
+        Watch(Model);
+    }
+
+    private IEnumerable<(string Label, IEnumerable<GroupDto> Groups)> Sections() {
+        yield return ("Subscribed", Model.Groups.Where(g => g.Section == GroupSection.Discussions));
+        var binaries = Model.Groups.Where(g => g.Section == GroupSection.Binaries).ToList();
+        if (binaries.Count > 0) {
+            yield return ("Binaries groups", binaries);
+        }
+    }
+
+    private async Task OnKey(KeyboardEventArgs e) {
+        if (e.Key == "Enter" && newGroup.Trim().Length > 0) {
+            var name = newGroup;
+            newGroup = string.Empty;
+            subscribing = false;
+            await Model.SubscribeAsync(name);
+        } else if (e.Key == "Escape") {
+            subscribing = false;
+        }
+    }
+
+    private Task KeySelect(KeyboardEventArgs e, Guid id) {
+        return e.Key is "Enter" or " " ? Model.SelectGroupAsync(id) : Task.CompletedTask;
+    }
+}

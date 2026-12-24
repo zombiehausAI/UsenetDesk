@@ -1,0 +1,78 @@
+@inherits WatchingComponent
+@inject ImageViewerViewModel Viewer
+
+@if (Viewer.IsOpen) {
+    <div class="viewer open" role="dialog" aria-modal="true" aria-label="Picture viewer" tabindex="0" @onkeydown="OnKey" @ref="root">
+        <div class="bar">
+            <span class="title">@Name</span>
+            <button class="iconbtn" aria-label="Zoom out" @onclick="Viewer.ZoomOut"><Icon Name="i-zoom-out" /></button>
+            <span class="muted" aria-live="polite">@(Viewer.Zoom is { } z ? $"{z * 100:0}%" : "Fit")</span>
+            <button class="iconbtn" aria-label="Zoom in" @onclick="Viewer.ZoomIn"><Icon Name="i-zoom-in" /></button>
+            <button class="iconbtn" aria-label="Fit to window" @onclick="Viewer.Fit"><Icon Name="i-fit" /></button>
+            <button class="iconbtn" aria-label="Rotate" @onclick="Viewer.Rotate"><Icon Name="i-rotate" /></button>
+            <button class="btn" @onclick="Viewer.SaveAsync"><Icon Name="i-save" />Save</button>
+            <button class="iconbtn" aria-label="Close" @onclick="Viewer.Close"><Icon Name="i-close" /></button>
+        </div>
+        <div class="stage @(Viewer.Zoom is not null ? "zoomed" : null)">
+            @if (Viewer.Count > 1) {
+                <button class="iconbtn nav prev" aria-label="Previous picture" @onclick="Viewer.PreviousAsync"><Icon Name="i-left" /></button>
+                <button class="iconbtn nav next" aria-label="Next picture" @onclick="Viewer.NextAsync"><Icon Name="i-right" /></button>
+            }
+            @if (Viewer.Loading) {
+                <div class="msg" aria-busy="true">Loading…</div>
+            } else if (Viewer.Status.Length > 0 && Viewer.SavedPath.Length == 0) {
+                <div class="msg">@Viewer.Status</div>
+            } else {
+                <img class="big" src="@Viewer.Url" alt="@Name" style="@ImageStyle" />
+            }
+        </div>
+        <div class="foot">
+            <span>@(Viewer.Index + 1) of @Viewer.Count in this message</span>
+            <span>@Size</span>
+            @if (Viewer.SavedPath.Length > 0) { <span role="status">@Viewer.Status</span> }
+            <span style="margin-left:auto">Esc close · ← → browse · + − zoom</span>
+        </div>
+    </div>
+}
+
+@code {
+    private ElementReference root;
+
+    protected override void OnInitialized() {
+        Watch(Viewer);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender) {
+        if (Viewer.IsOpen && firstRender is false && lastOpen is false) {
+            await root.FocusAsync();
+        }
+
+        lastOpen = Viewer.IsOpen;
+    }
+
+    private bool lastOpen;
+
+    private string Name => Viewer.Current is { } c ? UsenetDesk.Core.Text.TextSanitizer.ForSingleLine(c.FileName) : string.Empty;
+
+    private string Size => Viewer.Current is { } c ? (c.Size >= 1_048_576 ? $"{c.Size / 1_048_576.0:0.#} MB" : $"{Math.Max(1, c.Size / 1024)} KB") : string.Empty;
+
+    private string ImageStyle {
+        get {
+            var scale = Viewer.Zoom is { } z ? FormattableString.Invariant($"scale({z})") : string.Empty;
+            var rotate = Viewer.Rotation == 0 ? string.Empty : FormattableString.Invariant($"rotate({Viewer.Rotation}deg)");
+            var transform = $"{rotate} {scale}".Trim();
+            return transform.Length == 0 ? string.Empty : $"transform:{transform}";
+        }
+    }
+
+    private async Task OnKey(KeyboardEventArgs e) {
+        switch (e.Key) {
+            case "Escape": Viewer.Close(); break;
+            case "ArrowRight": await Viewer.NextAsync(); break;
+            case "ArrowLeft": await Viewer.PreviousAsync(); break;
+            case "+" or "=": Viewer.ZoomIn(); break;
+            case "-": Viewer.ZoomOut(); break;
+            default: break;
+        }
+    }
+}

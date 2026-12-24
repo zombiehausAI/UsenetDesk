@@ -1,0 +1,45 @@
+@inherits WatchingComponent
+@inject DiscussionsViewModel Model
+@inject ComposeViewModel Compose
+@inject ImageViewerViewModel Viewer
+@inject UsenetDesk.UI.Hosting.DaemonSession Session
+
+<div class="app" tabindex="-1" @onkeydown="OnKey">
+    <Rail ServerCount="Model.ServerCount" />
+    <GroupPane />
+    <ThreadPane />
+    <ReaderPane />
+</div>
+<ComposeSheet />
+<ImageViewer />
+
+@code {
+    protected override async Task OnInitializedAsync() {
+        Watch(Model);
+        Watch(Compose);
+        Watch(Viewer);
+        try {
+            await Session.EnsureRunningAsync(CancellationToken.None);
+        } catch (Exception ex) when (UsenetDesk.UI.State.FailureReader.From(ex) is null) {
+            // Not a connection problem; InitializeAsync below reports whatever is actually wrong.
+        } catch (UsenetDesk.Client.DaemonUnavailableException) {
+            // InitializeAsync shows the offline state with a Try again button.
+        }
+
+        await Model.InitializeAsync();
+    }
+
+    private async Task OnKey(KeyboardEventArgs e) {
+        if (Compose.Step != ComposeStep.Closed || Viewer.IsOpen || e.CtrlKey || e.AltKey) {
+            return;
+        }
+
+        if (e.Key == "F5") {
+            await Model.FetchAsync();
+        } else if (e.Key is "n" or "N" && Model.SelectedGroup is { } group) {
+            await Compose.StartNewAsync(group.Id);
+        } else if (e.Key is "r" or "R" && Model.Article is { } article) {
+            await Compose.StartReplyAsync(article.Id);
+        }
+    }
+}

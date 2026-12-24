@@ -1,0 +1,13 @@
+<div class="banner @(IsBad ? "bad" : null) @(Good ? "good" : null)" role="status">
+    <Icon Name="@(Good ? "i-check" : Offline ? "i-wifi-off" : "i-warn")" />
+    <span class="grow">@Text</span>
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+    [Parameter] public bool Offline { get; set; }
+    [Parameter] public bool IsBad { get; set; }
+    [Parameter] public bool Good { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}
