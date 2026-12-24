@@ -164,6 +164,9 @@ namespace UsenetDesk.TestSupport {
                 case "HEAD":
                     await WriteBlockAsync(writer, $"221 0 {messageId}", article.Head.Split("\r\n"));
                     break;
+                case "BODY" when article.RawBody is not null:
+                    await WriteRawBlockAsync(writer, $"222 0 {messageId}", article.RawBody);
+                    break;
                 case "BODY":
                     await WriteBlockAsync(writer, $"222 0 {messageId}", article.Body.Split("\r\n"));
                     break;
@@ -207,6 +210,29 @@ namespace UsenetDesk.TestSupport {
             if (id is not null && Options.Articles.All(existing => existing.MessageId != id)) {
                 Options.Articles.Add(new FakeArticle(HighNumber() + 1, id, "posted", "me", "Tue, 22 Dec 2026 10:00:00 +0000", string.Empty, "posted"));
             }
+        }
+
+        private static async Task WriteRawBlockAsync(StreamWriter writer, string status, byte[] body) {
+            await writer.WriteLineAsync(status);
+            var stream = writer.BaseStream;
+            var start = 0;
+            for (var i = 0; i <= body.Length; i++) {
+                if (i == body.Length || body[i] == (byte)'\n') {
+                    var end = i > start && body[i - 1] == (byte)'\r' ? i - 1 : i;
+                    if (end > start || i < body.Length) {
+                        if (end > start && body[start] == (byte)'.') {
+                            stream.WriteByte((byte)'.');
+                        }
+
+                        await stream.WriteAsync(body.AsMemory(start, end - start));
+                        await stream.WriteAsync("\r\n"u8.ToArray());
+                    }
+
+                    start = i + 1;
+                }
+            }
+
+            await writer.WriteLineAsync(".");
         }
 
         private static async Task WriteBlockAsync(StreamWriter writer, string status, IEnumerable<string> lines) {

@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\UsenetDesk.Downloads\UsenetDesk.Downloads.csproj" />
+    <ProjectReference Include="..\UsenetDesk.TestSupport\UsenetDesk.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>
