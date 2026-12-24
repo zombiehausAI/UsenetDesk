@@ -17,6 +17,7 @@
     <ProjectReference Include="..\UsenetDesk.Data\UsenetDesk.Data.csproj" />
     <ProjectReference Include="..\UsenetDesk.Data.Sqlite\UsenetDesk.Data.Sqlite.csproj" />
     <ProjectReference Include="..\UsenetDesk.Nntp\UsenetDesk.Nntp.csproj" />
+    <ProjectReference Include="..\UsenetDesk.Newznab\UsenetDesk.Newznab.csproj" />
   </ItemGroup>
 
 </Project>

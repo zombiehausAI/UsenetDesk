@@ -1,4 +1,5 @@
 using UsenetDesk.Core.Api;
+using UsenetDesk.Core.Indexers;
 using UsenetDesk.Core.Secrets;
 using UsenetDesk.Nntp.Errors;
 
@@ -38,6 +39,7 @@ namespace UsenetDesk.Daemon.Api {
                 ArgumentException => (StatusCodes.Status400BadRequest, new ProblemInfo("Please check what you entered", ex.Message)),
                 KeyNotFoundException => (StatusCodes.Status404NotFound, new ProblemInfo("Not found", ex.Message)),
                 InvalidOperationException => (StatusCodes.Status409Conflict, new ProblemInfo("That cannot be done right now", ex.Message)),
+                IndexerException => (StatusCodes.Status502BadGateway, new ProblemInfo("The indexer had a problem", ex.Message)),
                 NntpException => (StatusCodes.Status502BadGateway, new ProblemInfo("The news server had a problem", ex.Message)),
                 _ => (StatusCodes.Status500InternalServerError, new ProblemInfo("Something went wrong", "UsenetDesk hit an unexpected problem. Try again; if it keeps happening, check the log in ~/.usenetdesk/logs.")),
             };

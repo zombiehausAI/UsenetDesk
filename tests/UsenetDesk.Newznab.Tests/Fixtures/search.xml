@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <title>Example Indexer</title>
+    <newznab:response offset="0" total="4" />
+    <item>
+      <title>Some.Show.S01E02.1080p</title>
+      <guid isPermaLink="true">https://indexer.example/details/abc123def456</guid>
+      <link>https://indexer.example/getnzb/abc123def456.nzb&amp;i=1&amp;r=SECRETKEY</link>
+      <pubDate>Tue, 03 Mar 2026 10:00:00 +0000</pubDate>
+      <category>TV &gt; HD</category>
+      <enclosure url="https://indexer.example/getnzb/abc123def456.nzb" length="1500000000" type="application/x-nzb" />
+      <newznab:attr name="category" value="5040" />
+      <newznab:attr name="size" value="1500000000" />
+      <newznab:attr name="guid" value="abc123def456" />
+      <newznab:attr name="poster" value="poster@example.invalid (Poster)" />
+      <newznab:attr name="group" value="alt.binaries.example" />
+      <newznab:attr name="grabs" value="42" />
+      <newznab:attr name="usenetdate" value="Tue, 03 Mar 2026 09:30:00 +0000" />
+    </item>
+    <item>
+      <title>Only.Enclosure.Size</title>
+      <guid>https://indexer.example/details/ffff0001?x=1</guid>
+      <pubDate>Wed, 04 Mar 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://indexer.example/x.nzb" length="1234" type="application/x-nzb" />
+    </item>
+    <item>
+      <title>Evil title with escapes</title>
+      <guid>9999aaaa</guid>
+      <newznab:attr name="size" value="-5" />
+    </item>
+    <item>
+      <title></title>
+      <guid>nope</guid>
+    </item>
+    <item>
+      <title>No id at all</title>
+    </item>
+  </channel>
+</rss>

@@ -9,6 +9,7 @@ using UsenetDesk.Daemon.Api;
 using UsenetDesk.Daemon.Groups;
 using UsenetDesk.Daemon.Posting;
 using UsenetDesk.Daemon.Reading;
+using UsenetDesk.Daemon.Indexers;
 using UsenetDesk.Daemon.Servers;
 using UsenetDesk.Daemon.Hubs;
 using UsenetDesk.Daemon.Secrets;
@@ -50,6 +51,9 @@ namespace UsenetDesk.Daemon.Hosting {
             builder.Services.AddSingleton<ComposeService>();
             builder.Services.AddSingleton<PostingServerChooser>();
             builder.Services.AddSingleton<PostingService>();
+            builder.Services.AddSingleton<IndexerClientFactory>();
+            builder.Services.AddSingleton<IndexerService>();
+            builder.Services.AddSingleton<ReleaseSearchService>();
             builder.Services.AddHostedService(provider => new SocketPermissionService(folder.SocketFile, provider.GetRequiredService<IHostApplicationLifetime>()));
             builder.Services.AddSignalR();
 
@@ -60,6 +64,7 @@ namespace UsenetDesk.Daemon.Hosting {
             GroupEndpoints.Map(app);
             ReaderEndpoints.Map(app);
             PostingEndpoints.Map(app);
+            IndexerEndpoints.Map(app);
             app.MapHub<EventsHub>(ApiRoutes.EventsHub);
             return app;
         }

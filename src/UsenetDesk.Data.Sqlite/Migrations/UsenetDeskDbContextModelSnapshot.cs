@@ -161,6 +161,42 @@ namespace UsenetDesk.Data.Sqlite.Migrations
                     b.ToTable("ServerGroup", (string)null);
                 });
 
+            modelBuilder.Entity("UsenetDesk.Core.Indexers.Indexer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BaseUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinSecondsBetweenRequests")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ProtectedApiKey")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Priority");
+
+                    b.ToTable("Indexer", (string)null);
+                });
+
             modelBuilder.Entity("UsenetDesk.Core.Posting.Draft", b =>
                 {
                     b.Property<Guid>("Id")
