@@ -1,5 +1,4 @@
 using UsenetDesk.Client;
-using UsenetDesk.Tui.Backend;
 using UsenetDesk.Tui.Rendering;
 using UsenetDesk.Tui.Terminal;
 
@@ -13,7 +12,7 @@ namespace UsenetDesk.Tui.App {
         private bool _quit;
         private View? _justShown;
 
-        public TuiApp(ITerminal terminal, ITuiBackend backend, IExternalTools tools, TuiPalette palette, string cacheDirectory) {
+        public TuiApp(ITerminal terminal, IDeskBackend backend, IExternalTools tools, TuiPalette palette, string cacheDirectory) {
             _terminal = terminal;
             Backend = backend;
             Tools = tools;
@@ -22,7 +21,7 @@ namespace UsenetDesk.Tui.App {
             _blank = palette.Normal;
         }
 
-        public ITuiBackend Backend { get; }
+        public IDeskBackend Backend { get; }
 
         public IExternalTools Tools { get; }
 

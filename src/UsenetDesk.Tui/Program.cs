@@ -2,7 +2,6 @@ using UsenetDesk.Client;
 using UsenetDesk.Core.Paths;
 using UsenetDesk.Core.Theming;
 using UsenetDesk.Tui.App;
-using UsenetDesk.Tui.Backend;
 using UsenetDesk.Tui.Rendering;
 using UsenetDesk.Tui.Terminal;
 using UsenetDesk.Tui.Views;
@@ -27,7 +26,7 @@ if (Console.IsInputRedirected || !terminal.Start()) {
     return 1;
 }
 
-var app = new TuiApp(terminal, new DaemonBackend(client), new ExternalTools(), new TuiPalette(themeResult.Theme, mode), folder.CacheDirectory);
+var app = new TuiApp(terminal, new DaemonDeskBackend(client), new ExternalTools(), new TuiPalette(themeResult.Theme, mode), folder.CacheDirectory);
 using var quit = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => {
     e.Cancel = true;

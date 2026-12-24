@@ -1,3 +1,4 @@
+using UsenetDesk.TestSupport;
 using UsenetDesk.Core.Theming;
 using UsenetDesk.Tui.App;
 using UsenetDesk.Tui.Rendering;
@@ -8,7 +9,7 @@ namespace UsenetDesk.Tui.Tests {
     internal sealed class TestRig : IDisposable {
         private readonly string _cache = Path.Combine(Path.GetTempPath(), "usenetdesk-tui-test-" + Guid.NewGuid().ToString("N"));
 
-        public FakeBackend Backend { get; } = new();
+        public FakeDeskBackend Backend { get; } = new();
 
         public FakeTools Tools { get; } = new();
 

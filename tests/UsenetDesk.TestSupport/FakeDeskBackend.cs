@@ -2,10 +2,10 @@ using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
 using UsenetDesk.Core.Posting;
-using UsenetDesk.Tui.Backend;
+using UsenetDesk.Client;
 
-namespace UsenetDesk.Tui.Tests {
-    internal sealed class FakeBackend : ITuiBackend {
+namespace UsenetDesk.TestSupport {
+    public sealed class FakeDeskBackend : IDeskBackend {
         public List<ServerDto> Servers { get; } = [];
 
         public List<GroupDto> Groups { get; } = [];

@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\UsenetDesk.Tui\UsenetDesk.Tui.csproj" />
+    <ProjectReference Include="..\UsenetDesk.TestSupport\UsenetDesk.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>

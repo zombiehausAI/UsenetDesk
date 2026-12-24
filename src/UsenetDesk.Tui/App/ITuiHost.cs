@@ -1,10 +1,10 @@
-using UsenetDesk.Tui.Backend;
+using UsenetDesk.Client;
 using UsenetDesk.Tui.Rendering;
 
 namespace UsenetDesk.Tui.App {
     /// <summary>What a view may ask of the application around it.</summary>
     public interface ITuiHost {
-        ITuiBackend Backend { get; }
+        IDeskBackend Backend { get; }
 
         IExternalTools Tools { get; }
 

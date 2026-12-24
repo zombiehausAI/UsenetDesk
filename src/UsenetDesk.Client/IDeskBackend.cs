@@ -2,9 +2,9 @@ using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
 
-namespace UsenetDesk.Tui.Backend {
-    /// <summary>Everything the terminal UI asks of the daemon. Tests use an in-memory one, so the views never need a running daemon.</summary>
-    public interface ITuiBackend {
+namespace UsenetDesk.Client {
+    /// <summary>What the front ends (window and terminal) ask of the daemon, in one place. Tests use an in-memory one, so views never need a running daemon.</summary>
+    public interface IDeskBackend {
         Task<IReadOnlyList<ServerDto>> ListServersAsync(CancellationToken cancellationToken);
 
         Task<ServerDto> CreateServerAsync(ServerInput input, CancellationToken cancellationToken);

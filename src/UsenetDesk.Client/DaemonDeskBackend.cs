@@ -1,15 +1,14 @@
-using UsenetDesk.Client;
 using UsenetDesk.Core.Api;
 using UsenetDesk.Core.Articles;
 using UsenetDesk.Core.Groups;
 
-namespace UsenetDesk.Tui.Backend {
-    public sealed class DaemonBackend : ITuiBackend {
+namespace UsenetDesk.Client {
+    public sealed class DaemonDeskBackend : IDeskBackend {
         private const int ThreadLimit = 2000;
         private const int SearchLimit = 200;
         private readonly DaemonClient _client;
 
-        public DaemonBackend(DaemonClient client) {
+        public DaemonDeskBackend(DaemonClient client) {
             _client = client;
         }
 
