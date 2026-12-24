@@ -1,9 +1,9 @@
 using System.Text;
 using UsenetDesk.Downloads.Yenc;
 
-namespace UsenetDesk.Downloads.Tests {
+namespace UsenetDesk.TestSupport {
     /// <summary>Builds yEnc articles for tests, escaping the characters the format requires.</summary>
-    internal static class YencEncoder {
+    public static class YencEncoder {
         public static byte[] Encode(byte[] data, string name, long totalSize = -1, int part = 0, int totalParts = 1, long begin = 0, bool corruptCrc = false) {
             var output = new MemoryStream();
             var size = totalSize < 0 ? data.Length : totalSize;

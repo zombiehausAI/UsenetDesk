@@ -7,6 +7,7 @@ namespace UsenetDesk.Core.Api {
 
         public const string Servers = "/api/servers";
         public const string Indexers = "/api/indexers";
+        public const string Downloads = "/api/downloads";
         public const string ReleaseSearch = "/api/releases/search";
         public const string TestServer = "/api/servers/test";
         public const string Groups = "/api/groups";

@@ -1,9 +1,8 @@
 using UsenetDesk.Downloads.Nzb;
-using UsenetDesk.TestSupport;
 
-namespace UsenetDesk.Downloads.Tests {
+namespace UsenetDesk.TestSupport {
     /// <summary>Builds an NZB and the matching yEnc articles for a set of files, so a fake news server can serve a whole release.</summary>
-    internal sealed class TestRelease {
+    public sealed class TestRelease {
         public List<NzbFile> Files { get; } = [];
 
         public List<FakeArticle> Articles { get; } = [];

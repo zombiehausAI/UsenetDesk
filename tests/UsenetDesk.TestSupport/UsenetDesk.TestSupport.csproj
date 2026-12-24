@@ -5,4 +5,8 @@
     <RootNamespace>UsenetDesk.TestSupport</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\UsenetDesk.Downloads\UsenetDesk.Downloads.csproj" />
+  </ItemGroup>
+
 </Project>

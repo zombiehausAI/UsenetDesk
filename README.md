@@ -76,7 +76,7 @@ All settings, the database, secrets and caches live in `~/.usenetdesk/`. Setting
 - [x] NNTP and header retention
 - [x] Terminal UI (read, search, post; see [docs/terminal-ui.md](docs/terminal-ui.md))
 - [x] Indexers and search: Newznab library and daemon API (screens arrive with the window; see [docs/indexers.md](docs/indexers.md))
-- [ ] Download pipeline
+- [x] Download pipeline: queue, yEnc, PAR2 repair, unpacking (see [docs/downloads.md](docs/downloads.md); thumbnails arrive with the window)
 - [ ] Window: Discussions, posting, search, queue
 - [ ] Binaries section
 - [ ] Tray, auto-update, packaging

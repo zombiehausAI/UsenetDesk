@@ -21,6 +21,7 @@ namespace UsenetDesk.Client {
             Reader = new ReaderApi(_http);
             Posting = new PostingApi(_http);
             Indexers = new IndexersApi(_http);
+            Downloads = new DownloadsApi(_http);
         }
 
         public string SocketPath { get; }
@@ -34,6 +35,8 @@ namespace UsenetDesk.Client {
         public PostingApi Posting { get; }
 
         public IndexersApi Indexers { get; }
+
+        public DownloadsApi Downloads { get; }
 
         public Task<DaemonStatus> GetStatusAsync(CancellationToken cancellationToken) {
             return _http.GetAsync<DaemonStatus>(ApiRoutes.Status, cancellationToken);

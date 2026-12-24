@@ -1,6 +1,7 @@
 using UsenetDesk.Downloads.Files;
 using UsenetDesk.Downloads.Nzb;
 using UsenetDesk.Downloads.Yenc;
+using UsenetDesk.TestSupport;
 
 namespace UsenetDesk.Downloads.Tests {
     public class PipelineBasicsTests {
